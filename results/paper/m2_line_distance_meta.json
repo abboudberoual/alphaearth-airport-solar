@@ -1,0 +1,38 @@
+{
+ "source": "HIFLD Electric Power Transmission Lines, GeoPlatform ArcGIS Online FeatureServer (item 8ac33965336e498cbe35cd238b3f1ee6), data last edited 2023-09-05",
+ "url": "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0",
+ "retrieved": "2026-11-30",
+ "computed_in": "Colab (sandbox cannot reach ArcGIS); src/aes/baseline_rules.fetch_national_lines + line_distance, packed with pack_km (commit 9583bea logic; the transport helpers were rewritten to match what ran, see colab_lines_payload / save_lines)",
+ "n_lines_downloaded": 52244,
+ "server_count": 52244,
+ "status_counts": {
+  "IN SERVICE": 41237,
+  "NOT AVAILABLE": 10942,
+  "INACTIVE": 53,
+  "UNDER CONSTRUCTION": 11,
+  "PROPOSED": 1
+ },
+ "n_operating_kept": 52179,
+ "n_operating_230kv_plus": 10481,
+ "crs": "EPSG:5070",
+ "transport": "uint16 in 20 m units (cap 65534 = 1310.68 km), lzma+base85; strings archived in m2_line_distance_packed.json, md5 5b3614ad (all) / b375b048 (>=230 kV) matched Colab; decode with baseline_rules.save_lines",
+ "n_points": 20648,
+ "n_missing": 0,
+ "points_over_50km": 158,
+ "points_over_50km_by_state": {
+  "ME": 133,
+  "HI": 20,
+  "AK": 3,
+  "NM": 1,
+  "MI": 1
+ },
+ "points_over_50km_by_label": {
+  "1": 81,
+  "0": 77
+ },
+ "known_issue": "Large distances in Maine (northern Maine grid not in this line file?), Hawaii and Alaska suggest coverage gaps; not altered, reported as is.",
+ "line230_capped": "All 68 Hawaii points sit at the 1310.68 km cap for line230_km (Hawaii has no line of 230 kV or more); flagged in column line230_capped. True distance is larger.",
+ "voltage_rule": "VOLTAGE null or negative (HIFLD -999999 = unknown) is excluded from the >=230 kV set; VOLT_CLASS not used, so line230_km is an upper bound. Count of null/negative VOLTAGE among downloaded lines reported by Colab as 0.",
+ "projection_note": "EPSG:5070 is a CONUS projection; HI and AK distances carry distortion.",
+ "red_team": "30 Nov 2026: PASS on code, status rule and CSV sanity (20,648 unique pids, no NaN, line230_km >= line_km everywhere); FAIL on transport (HI cap undocumented; packing code not committed) -> both fixed."
+}

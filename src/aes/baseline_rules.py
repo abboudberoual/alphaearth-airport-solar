@@ -19,20 +19,27 @@ MISSING = -1  # sentinel for "no value" in packed integer arrays
 
 
 # ---------- transport out of Colab ----------
-def pack(pids, values, scale, n_pid):
-    """Integer-encode values (value*scale, rounded) into an int32 array indexed by pid; NaN -> MISSING."""
-    a = np.full(n_pid, MISSING, dtype=np.int32)
-    v = np.asarray(values, dtype=float)
-    ok = np.isfinite(v)
-    a[np.asarray(pids)[ok]] = np.round(v[ok] * scale).astype(np.int32)
-    return base64.b64encode(gzip.compress(a.tobytes(), 9)).decode()
+# Used on 30 Nov 2026 for the line distances: uint16 in 20 m units (cap 65534 = 1310.68 km; 65535 = missing),
+# lzma preset 9, base85. The strings were read from the notebook output and their md5 checked on both sides.
+UNIT_M, CAP, MISSING_U16 = 20, 65534, 65535
 
 
-def unpack(s, scale):
-    a = np.frombuffer(gzip.decompress(base64.b64decode(s)), dtype=np.int32)
-    out = a.astype(float) / scale
-    out[a == MISSING] = np.nan
-    return out
+def pack_km(series, n_pid):
+    """series: km indexed by pid -> base85(lzma(uint16[n_pid])) in 20 m units, capped at CAP."""
+    import lzma
+    a = np.full(n_pid, MISSING_U16, dtype=np.uint16)
+    v = np.minimum(np.round(series.values * 1000 / UNIT_M), CAP).astype(np.uint16)
+    a[series.index.values] = v
+    return base64.b85encode(lzma.compress(a.tobytes(), preset=9)).decode()
+
+
+def unpack_km(s):
+    """Inverse of pack_km; returns (km array indexed by pid, boolean array 'value is at the cap')."""
+    import lzma
+    a = np.frombuffer(lzma.decompress(base64.b85decode(s)), dtype=np.uint16)
+    km = a.astype(float) * UNIT_M / 1000
+    km[a == MISSING_U16] = np.nan
+    return km, a == CAP
 
 
 # ---------- Earth Engine: slope ----------
@@ -83,16 +90,24 @@ def line_distance(pts, lines_gj, min_kv=None):
     return pd.Series(j.d_m.values / 1000.0, index=j.pid.values, name="line_km")
 
 
-def colab_payload(points_parquet):
-    """Everything Colab has to compute, returned as one JSON string of packed arrays."""
-    pts = pd.read_parquet(points_parquet)
-    n = int(pts.pid.max()) + 1
-    s = slope_at_points(pts)
+def colab_lines_payload(points_parquet):
+    """What ran in Colab on 30 Nov 2026 (no Earth Engine): national lines -> packed distances + counts."""
+    import hashlib
+    pts = pd.read_parquet(points_parquet); n = int(pts.pid.max()) + 1
     gj = fetch_national_lines()
-    d_all = line_distance(pts, gj)
-    d_230 = line_distance(pts, gj, min_kv=230)
+    d_all, d_230 = line_distance(pts, gj), line_distance(pts, gj, min_kv=230)
+    e1, e2 = pack_km(d_all, n), pack_km(d_230, n)
     status = pd.Series([str(f["properties"].get("STATUS")) for f in gj["features"]]).value_counts().to_dict()
-    return json.dumps({"n_pid": n, "slope_x100": pack(s.index, s.values, 100, n),
-                       "line_km_x1000": pack(d_all.index, d_all.values, 1000, n),
-                       "line230_km_x1000": pack(d_230.index, d_230.values, 1000, n),
-                       "n_lines": len(gj["features"]), "status_counts": status, "retrieved": gj["retrieved"]})
+    return {"E1": e1, "E2": e2, "md5": [hashlib.md5(e.encode()).hexdigest()[:8] for e in (e1, e2)],
+            "n_lines": len(gj["features"]), "status_counts": status, "retrieved": gj["retrieved"]}
+
+
+def save_lines(e1, e2, points_parquet, out_csv):
+    """Decode the two strings and write results/paper/m2_line_distance.csv (flag rows at the uint16 cap)."""
+    pts = pd.read_parquet(points_parquet)
+    k1, c1 = unpack_km(e1); k2, c2 = unpack_km(e2)
+    out = pd.DataFrame({"pid": pts.pid, "line_km": k1[pts.pid], "line230_km": k2[pts.pid],
+                        "line230_capped": c2[pts.pid].astype(int)})
+    assert not c1[pts.pid].any(), "an all-line distance hit the cap"
+    out.to_csv(out_csv, index=False, float_format="%.2f")
+    return out
