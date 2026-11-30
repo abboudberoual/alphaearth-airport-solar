@@ -1,0 +1,141 @@
+# Paper analyses M2-M5: plan fixed before running (29 November 2026, about 23:55 Toronto time; 30 Nov 04:55 UTC)
+
+Written before any M2-M5 analysis has been run or any new data downloaded. HYPOTHESIS.md and FOLLOWUP.md are
+unchanged. Anything decided after a result is seen goes in "Deviations" at the bottom, with the date and reason;
+nothing above that heading is edited once its analysis has started.
+
+Shared settings for M2-M4 unless stated otherwise: the 20,648 points in `data/points.parquet`, land seen **two
+years before** opening (offset -2), the state-to-fold assignment **frozen** from `results/train_meta.json`
+("folds"), not recomputed, training sizes 10, 50, 100, 500, 1,000, seeds 0-4, the same training rows for every
+feature set within an analysis (`train.draw_training_rows` on that analysis's pool; if points are dropped, the rows
+differ from the main study's and this is stated), logistic regression with standardised inputs and C = 1, no
+tuning. Fold intervals are 95% t-intervals across the 5 folds, as in `train.hypothesis_test`.
+No per-point out-of-fold scores were saved by the earlier runs, so M3 and M4 first regenerate them (no Earth
+Engine) and save them to `results/paper/`; regenerated summary values must reproduce the published ones before use.
+
+## M2. Does AlphaEarth beat simple siting rules?
+
+**Question.** Is the embedding model better than the "flat, open, near a power line" rules that GIS siting
+studies use?
+
+**Rule features per point** (new module `src/aes/baseline_rules.py`):
+- *Slope* in degrees from USGS 3DEP 10 m elevation (the source used in FOLLOWUP.md C), via Earth Engine. Points
+  with no 3DEP value are dropped from **all** M2 models and counted, so every model is scored on identical rows.
+- *Open land*: ESA WorldCover 2021 class already stored per point; open = classes 20, 30, 40, 60. Also used as
+  one-hot class indicators in the logistic model.
+- *Distance to the nearest transmission line* in km: HIFLD Electric Power Transmission Lines, the GeoPlatform item
+  used in FOLLOWUP.md D, downloaded for the whole country; lines kept unless their status says they are not
+  operating (the rule adopted in FOLLOWUP.md deviation 6). Computed locally in EPSG:5070.
+
+**Models.**
+1. *Rule score*: 1 if slope <= 5 degrees AND open AND within 2 km of a line, else 0; also a 0-3 count of rules met.
+   No training, so one value per fold.
+2. *Rule logistic*: logistic regression on slope, log(1 + distance km) and the WorldCover one-hot indicators, at
+   every training size.
+3. *Rules + AlphaEarth*: the 64 embedding values plus the rule features (secondary).
+
+**Primary comparison.** Per fold, average precision of AlphaEarth at 1,000 labels minus rule logistic at 1,000
+labels. Also reported: AlphaEarth at 100 labels minus rule logistic at 1,000, and ROC AUC for every model.
+
+**Pass mark.** AlphaEarth "beats the rules" if the mean difference is > 0 and the fold interval excludes 0;
+"matches" if the interval includes 0; "loses" if the mean is < 0 and the interval excludes 0. Each outcome is
+reported as it falls. Rules + AlphaEarth "adds" information if its AP at 1,000 labels exceeds AlphaEarth alone by
+more than 0.02 with an interval excluding 0.
+
+**Known problems, stated now.**
+- WorldCover 2021 shows land in 2021, which is after construction for farms that opened in 2019-2021, so the
+  "open" rule can see panels or cleared ground for those farms. Results are also reported separately for farms
+  that opened in 2019-2021 and in 2022-2024.
+- The line data were last edited in 2023, after most farms opened; some lines may be the farm's own connection.
+  Sensitivity: distance to lines of 230 kV or more only.
+- 21 positives lie on WorldCover class 80 (water; probably floating solar) and no negatives do, because water
+  negatives were dropped at sampling. They are kept and the class is not counted as open.
+- The rules and the embeddings see different years; the comparison is "what a siting analyst would use" versus
+  "what the embedding sees two years earlier", not a like-for-like data comparison.
+
+## M3. How much of the skill comes from seeing construction early? (the time leak)
+
+**Question.** Does the model score farms higher when their land had already been cleared in the embedding year?
+
+**Clearing year per farm** (new module `src/aes/leak.py`, Earth Engine):
+- Landsat 8 and 9 Collection 2 Level 2 surface reflectance, cloud and shadow masked (QA_PIXEL), so that years
+  before Sentinel-2 coverage are available.
+- For each farm, at its positive points (up to 3, averaged): median NDVI and median bare-soil index
+  (BSI = ((SWIR1 + Red) - (NIR + Blue)) / ((SWIR1 + Red) + (NIR + Blue))) over April-October of each year from
+  6 years before opening to the opening year.
+- *Baseline* = mean of the two earliest years (6 and 5 years before opening).
+- *Clearing year* = the first year, from 4 years before opening onward, in which NDVI is at least 0.10 below the
+  baseline AND BSI is at least 0.05 above it.
+- *Undetermined* farms: baseline NDVI below 0.20 (already bare, e.g. desert), fewer than 3 clear observations in
+  any needed season, or no year meeting the rule. Expected to be more common for 2019 farms, whose baseline year
+  2013 is Landsat 8's first, partial year. Undetermined farms are counted and reported, not dropped
+  silently, and form their own group.
+
+**Groups.** "Cleared by the embedding year" = clearing year <= opening year - 2; "cleared later"; "undetermined".
+
+**Analysis.** Out-of-fold scores from the AlphaEarth and Sentinel-2 logistic models at 1,000 labels (seeds 0-4),
+regenerated as above. For each group, average precision with that group's positives against all negatives of the
+same test fold (so every group faces the same negatives), and recall at a 95%-precision threshold computed
+separately for each model from its own pooled out-of-fold scores (all groups together).
+
+**Pass mark.** The leak is **confirmed** if, for AlphaEarth, AP("cleared by the embedding year") minus
+AP("cleared later") is at least 0.05 with a fold interval excluding 0. **Refuted** if the difference is below 0.02
+or its interval includes 0. In between: "small effect", reported with the numbers. Also reported regardless of
+outcome: the share of farms in each group, the same difference for Sentinel-2, and AP on the "cleared later"
+group alone as the leak-free estimate of skill.
+
+**Check of the method (before using it).** On 20 farms picked at random (seed 3), the clearing year is compared
+by eye with the yearly image thumbnails; the rule's agreement is reported. The rule is not changed after this check;
+if it is clearly wrong, that is reported and the analysis is stopped for a new pre-registration.
+
+## M4. How useful would the model be on real land?
+
+**Question.** Test sets are about half solar; real land is almost all not solar. What precision would a user see?
+
+**Method** (new module `src/aes/prevalence.py`, no Earth Engine; out-of-fold scores regenerated with the
+`train.final_model` procedure for AlphaEarth, and the same procedure on the Sentinel-2 features):
+1. *Prevalence-adjusted precision*: from out-of-fold true- and false-positive rates at each threshold,
+   precision(pi) = TPR x pi / (TPR x pi + FPR x (1 - pi)), for pi = 0.5 (as tested), 0.01 and 0.001, and for
+   pi_US = total USPVDB array area in the snapshot / land area of the contiguous US (Census Bureau figure, source
+   recorded in the results file).
+2. Reported at each pi: precision at the published 95%-precision threshold, recall at 95% precision, precision at
+   recall 0.5, and the area-under-precision-recall curve.
+3. *Positive-unlabelled variant*: treat the negatives as unlabelled (some may become farms later). Elkan and Noto
+   (2008) correction: c = mean score of held-out training positives; adjusted probability = score / c. This does not
+   change the ranking (AP is unchanged by construction) but moves thresholds; report the recall at 95% precision
+   after the adjustment.
+
+**Pass mark.** None: M4 is descriptive. The paper states the pi = 0.001 and pi_US precision whatever they are.
+
+## M5. More airports and how sensitive the supply numbers are
+
+**Question.** Do the 20-airport supply figures hold up on a wider, unbiased sample, and which assumption moves
+them most?
+
+**Sample** (fixed before any computation):
+- Frame: FAA NASR airport file (current 28-day cycle on the day of drawing; file name recorded), public-use
+  facilities of type "AIRPORT" in the 48 contiguous states and DC, excluding the 20 already studied.
+- Strata: 4 Census regions x urban/rural (rural = airport point outside every 2020 Census urban area) = 8 strata.
+- Draw: 5 airports per stratum (40 in total) with numpy seed 2027. If the Earth Engine free quota allows after the
+  first 40, a second draw of 5 per stratum with seed 2028 is added; the decision to add it is logged before its
+  results are seen.
+
+**Supply.** The FOLLOWUP.md C and D rules unchanged (available land, solar-like land, grid-ready land at 1, 2 and
+5 km, PVWatts, 55 kWh/kg).
+
+**Sensitivity** (each varied alone, others at their base value):
+- Packing density: 25th and 75th percentiles of USPVDB `p_cap_dc / p_area` (base: median).
+- Electrolyser energy: 51 kWh/kg (DOE target, as in FOLLOWUP.md) and 55 kWh/kg (base). Any other value is added
+  only with a citation, before it is run.
+- Grid-distance cutoff: 1, 2 (base), 5 km.
+Reported as the change in median t H2/day per airport across the sample, per stratum.
+
+**Comparison.** Where an NREL / National Laboratory of the Rockies county-level utility-scale PV technical
+potential dataset can be downloaded, our available-land capacity per airport is compared with its county's figure
+(descriptive; no pass mark).
+
+**Negative result.** If the stratified sample's median grid-ready t H2/day is less than half of the 20-airport
+median, the paper says the 20 airports overstate typical potential.
+
+## Deviations after running
+(none yet)

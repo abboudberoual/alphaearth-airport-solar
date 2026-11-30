@@ -3,3 +3,11 @@ __pycache__/
 .ipynb_checkpoints/
 data_test/
 node_modules/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/main.pdf
