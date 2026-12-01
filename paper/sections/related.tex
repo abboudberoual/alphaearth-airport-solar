@@ -1,6 +1,7 @@
 \section{Related Work}
 % M1 first draft (2026-11-30), red-teamed. Claims about a cited paper are limited to what was read on its
 % landing page; papers read by title only are described by title only until their abstract is checked.
+% Batch 2 (2026-12-01): Rehman et al. details from their PDF; new citations from abstracts read on checked pages.
 
 \textbf{Rule-based solar siting.} Rule-based siting studies combine GIS layers with
 multi-criteria decision analysis; for example, Al Garni and Awasthi weight insolation,
@@ -8,42 +9,69 @@ temperature, roads, mountains and protected areas with the analytic hierarchy pr
 and find about 16\% of Saudi Arabia suitable for utility PV~\cite{algarni2017solar}.
 For the US, Michaud et al.\ build a replicable suitability index for utility-scale solar
 from economic, infrastructure and workforce factors~\cite{michaud2024attainable}.
+National technical-potential estimates follow the same exclusion
+logic~\cite{nrel2012technical}, and land-use studies quantify the area utility-scale
+solar occupies per unit capacity~\cite{ong2013landuse} and where it is sited: in California, mostly on shrubland, scrubland and agricultural
+land, often within 10~km of protected areas~\cite{hernandez2015solar},
+while solar on California's built environment alone could meet the state's
+current energy demand~\cite{hernandez2015efficient}.
 Such indices encode expert weights rather than learning from where farms were built;
-our rule baseline imitates them.
+our rule baseline imitates them, with open land taken from ESA
+WorldCover~\cite{zanaga2022worldcover}.
 
 \textbf{Mapping existing solar farms.} Kruitwagen et al.\ compiled a global inventory
 of photovoltaic generating units~\cite{kruitwagen2021global}. The US Large-Scale Solar
 Photovoltaic Database provides georectified polygons of 3,699 ground-mounted large-scale
 facilities, digitised from aerial imagery at EIA-860 locations~\cite{fujita2023uspvdb};
-we use it as labels. Mapping existing farms is a different question from predicting
+we use it as labels. Deep-learning detectors have mapped PV across the
+US~\cite{yu2018deepsolar} and solar farms across China~\cite{hou2020solarnet}, and open
+national inventories exist elsewhere~\cite{stowell2020harmonised}. Global Renewables
+Watch adds an estimated construction date to each detected installation~\cite{robinson2025grw},
+the kind of timing our leak test needs. Mapping existing farms is a different question from predicting
 where farms will be built.
 
-\textbf{Earth-observation foundation models.} These include Prithvi-EO-2.0, a
+\textbf{Earth-observation foundation models.} Self-supervised pretraining on
+satellite imagery includes masked autoencoders with temporal and spectral
+encodings~\cite{cong2022satmae}, large Sentinel-1/2 pretraining
+corpora~\cite{wang2023ssl4eo}, and Prithvi, whose fine-tuning converges faster than from random initialisation and
+keeps its accuracy with much less labelled data~\cite{jakubik2023foundation}, followed by Prithvi-EO-2.0, a
 multi-temporal foundation model~\cite{szwarcman2024prithvi}; SatCLIP, a location encoder
 trained by matching satellite image features with coordinates, which improves nine
 geospatial tasks~\cite{klemmer2025satclip}; and AlphaEarth Foundations, an embedding
-field model aimed at mapping from sparse labels~\cite{brown2025alphaearth}. PANGAEA is a
+field model aimed at mapping from sparse labels~\cite{brown2025alphaearth}, distributed
+through Google Earth Engine~\cite{gorelick2017gee}. PANGAEA is a
 benchmark for such models~\cite{marsocci2024pangaea}. Closest to us, Rehman et
 al.~\cite{rehman2026global} train classifiers on AlphaEarth embeddings sampled two years
 before installation at 38,591 sites worldwide and report a median ROC-AUC of 0.90 across
-13 countries, above published MCDA. Our study differs in scope: US general-aviation
+13 countries on installations from 2021 onward, above published MCDA. They evaluate on later installations, including a
+temporal holdout, and rely on the two-year lag to avoid seeing panels; they do not test
+whether land clearing within that window drives the skill. Our study differs in scope: US general-aviation
 airports, USPVDB labels, state-fold spatial cross-validation, AlphaEarth compared with
 Sentinel-2 features and a rule baseline, and a pre-registered test of the skill
 attributable to land clearing visible before a farm's opening date.
 
 \textbf{Leakage and structured validation.} Roberts et al.\ review cross-validation
 strategies for data with temporal, spatial, hierarchical or phylogenetic
-structure~\cite{roberts2017cross}. Meyer and Pebesma propose a dissimilarity index that
+structure~\cite{roberts2017cross}. Ignoring spatial structure overstates the skill of
+large-scale ecological mapping models~\cite{ploton2020spatial}; in remote sensing, spatial
+dependence between training and test samples inflates accuracy~\cite{karasiak2022spatial},
+by up to 28\% for CNNs in one study~\cite{kattenborn2022spatially}. Meyer and Pebesma propose a dissimilarity index that
 delimits a model's area of applicability, inside which prediction error matches
 cross-validation error~\cite{meyer2021predicting}. Kapoor and Narayanan link leakage to
 a reproducibility crisis in ML-based science~\cite{kapoor2023leakage}; we treat land
-clearing before a farm's opening as a possible time leak. Because ROC plots can mislead
+clearing before a farm's opening as a possible time leak. Disturbance can be dated from
+Landsat time series by temporal segmentation~\cite{kennedy2010landtrendr}, break
+detection~\cite{verbesselt2010bfast} or continuous change detection~\cite{zhu2014ccdc}. Because ROC plots can mislead
 on imbalanced data~\cite{saito2015precision}, we will report prevalence-adjusted
 precision alongside ROC summaries, and a positive-unlabelled
 correction~\cite{elkan2008learning}.
 
 \textbf{Airports and hydrogen.} Anurag et al.\ review FAA concerns for airport PV
-(glare, radar interference, airspace) and give a design procedure~\cite{anurag2017general}.
+(glare, radar interference, airspace) and give a design procedure~\cite{anurag2017general}; the FAA has issued technical
+guidance for evaluating solar on airports~\cite{faa2018solar}, and a 12~MWp plant at
+Cochin International Airport reached a performance ratio of about 86.6\%~\cite{sukumaran2017fully}.
+Hydrogen aircraft are argued to be the most compelling long-term alternative to
+kerosene-powered aircraft, with viability hinging on low-cost green hydrogen~\cite{adler2023hydrogen}.
 For liquid hydrogen, Schenke et al.\ find on-site production cheapest at small demand
 for low-traffic airports~\cite{schenke2024lh2}, and Hoelzen et al.\ model refuelling
 costs (trucks versus pipeline and hydrant) for two 2050 airport

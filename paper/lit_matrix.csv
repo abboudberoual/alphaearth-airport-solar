@@ -17,3 +17,25 @@ rehman2026global,foundation models / siting,RF+MLP on 64-d AlphaEarth embeddings
 schenke2024lh2,hydrogen aviation,linear-optimisation techno-economics,low-traffic airports,on-site LH2 production cheapest at small demand; trucks above ~1000 t/a,motivates on-site H2 from airport solar
 hoelzen2022h2,hydrogen aviation,cost model of LH2 refuelling (trucks vs pipeline/hydrant),two 2050 airport scenarios,not recorded,airport H2 context
 michaud2024attainable,GIS rule-based siting,composite index: economic; infrastructure/high energy users; workforce,US,replicable US utility-solar suitability index (no quantitative result),US rule-based siting comparison
+ploton2020spatial,leakage/validation,ML mapping models under random vs spatial validation,forest biomass from remote sensing,non-spatial validation overstates predictive performance,supports state-fold CV and caution about inflated scores
+jakubik2023foundation,foundation models,ViT masked-autoencoder pretraining then fine-tuning (Prithvi v1),Harmonized Landsat Sentinel-2,fine-tuning needs fewer labels and converges faster than from scratch,comparable foundation-model embedding source
+cong2022satmae,foundation models,MAE with temporal and spectral-group encodings,temporal and multispectral satellite imagery,gains on supervised and transfer benchmarks,early EO foundation model; context for AlphaEarth
+wang2023ssl4eo,foundation models,self-supervised pretraining (MoCo-v2; DINO; MAE; data2vec),global multi-seasonal Sentinel-1/2,pretrained models come close to or surpass supervised baselines,Sentinel-based pretraining alternative
+yu2018deepsolar,mapping solar farms,deep learning on satellite imagery to detect PV,contiguous US imagery,national PV database; adoption linked to income and solar radiation,US PV mapping vs predicting
+stowell2020harmonised,mapping solar farms,title only,title only,title only,example open PV label source
+hou2020solarnet,mapping solar farms,semantic segmentation of satellite imagery,imagery of China,mapped 439 solar farms (about 2000 km2),early deep-learning solar-farm mapping
+robinson2025grw,mapping solar farms,segmentation of quarterly PlanetScope imagery,global 2017-2024,PV and wind features each with estimated construction date and replaced land cover,construction dating; relevant to the time leak
+hernandez2015efficient,rule-based siting,assessment of built-environment solar potential,California,solar on existing built areas could meet California demand,land-use framing of siting
+hernandez2015solar,rule-based siting,land-cover and compatibility analysis of utility-scale solar,California installations,most sites on shrubland/scrubland and agriculture; often near protected areas,empirical siting patterns embeddings may learn
+ong2013landuse,rule-based siting,compilation of total and direct land-use metrics,US utility-scale PV and CSP,land use per capacity and per generation,land footprint per MW for airport sizing
+nrel2012technical,rule-based siting,GIS technical potential with land-use exclusions,US state level; six technologies,state technical potential (area; capacity; generation),exclusion-based siting baseline; M5 comparison
+faa2018solar,airports/hydrogen,regulatory guidance (listing only),not recorded,not recorded,airport-specific constraints (glare; airspace)
+sukumaran2017fully,airports/hydrogen,performance analysis plus simulation,12 MWp PV at Cochin International Airport,performance ratio about 86.6%; CUF about 20.1%,airport land used for PV
+adler2023hydrogen,airports/hydrogen,review,not recorded,hydrogen aircraft most compelling long-term alternative to kerosene aircraft; needs low-cost green H2,motivation for airport renewables for H2
+kennedy2010landtrendr,change detection,temporal segmentation of yearly Landsat trajectories (LandTrendr),Landsat time series,captures abrupt disturbance and slow recovery,candidate method to date clearing (M3)
+verbesselt2010bfast,change detection,BFAST trend/seasonal decomposition with breaks,simulated and MODIS NDVI,detects changes without reference period or thresholds,breakpoint dating of construction (M3)
+zhu2014ccdc,change detection,CCDC harmonic models plus random forest,Landsat 1982-2011; New England,continuous change detection and land-cover classification,continuous change dating; available in EE (M3)
+karasiak2022spatial,leakage/validation,comparison of CV strategies,Sentinel-2; forest classes,spatial leave-one-out CV less biased,supports spatial CV for EO classifiers
+kattenborn2022spatially,leakage/validation,random vs spatially blocked hold-out for CNNs,UAV imagery; tree species,random hold-out overestimates performance by up to 28%,quantifies inflation from autocorrelation
+gorelick2017gee,foundation models,cloud geospatial computing platform (title and venue only),not recorded,not recorded,platform used for all embedding and EE work
+zanaga2022worldcover,rule-based siting,global 10 m land-cover map (dataset),Sentinel-1/2; year 2021,not recorded,source of the "open land" rule (M2)
