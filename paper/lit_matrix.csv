@@ -1,1 +1,19 @@
 citation_key,area,method,data,finding,relevance
+kruitwagen2021global,mapping solar farms,title only (abstract not yet read),title only,global inventory of PV generating units (title),mapping vs predicting contrast
+brown2025alphaearth,foundation models,embedding field model (title),title only,aimed at mapping from sparse labels (title),the embeddings we test
+roberts2017cross,spatial/temporal CV,review of CV strategies for structured data (title),title only,title only,justifies state-fold CV
+fujita2023uspvdb,mapping solar farms,manual digitising from aerial imagery at EIA-860 locations,3699 US ground-mounted large-scale PV facilities,georectified US PV polygon database,our positive labels (USPVDB)
+kapoor2023leakage,leakage,title only,title only,links leakage to a reproducibility crisis (title),frames the construction time leak
+elkan2008learning,evaluation,positive-unlabelled learning theory,not recorded,PU classifier probabilities differ from true ones by a constant factor,M4 PU correction (pre-registered)
+saito2015precision,evaluation,not recorded,imbalanced classification,ROC can mislead under imbalance; PR more informative,M4 prevalence-adjusted precision
+klemmer2025satclip,foundation models,location encoder matching satellite image features with coordinates,not recorded,improves nine geospatial tasks,alternative embedding family
+szwarcman2024prithvi,foundation models,multi-temporal foundation model (title),title only,title only,related-work contrast
+marsocci2024pangaea,foundation models,benchmark of geospatial foundation models (title),title only,title only,evaluation context
+algarni2017solar,GIS rule-based siting,GIS + AHP weighted suitability index,Saudi Arabia: insolation; temperature; roads; mountains; protected areas,~16% (300000 km2) suitable for utility PV,classic MCDA baseline that M2 rules imitate
+meyer2021predicting,spatial/temporal CV,dissimilarity index and area of applicability,not recorded,error inside AOA matches CV error,caveat on transfer to new airports
+anurag2017general,airports and energy,reviews FAA concerns; measures panel reflectivity; design procedure,one airport case study (CMX),not recorded,airport PV constraints (glare/radar/airspace)
+drusch2012sentinel,data,title only (mission description),Sentinel-2,title only,source of Sentinel-2 comparison features
+rehman2026global,foundation models / siting,RF+MLP on 64-d AlphaEarth embeddings two years before install,38591 global PV sites; 13 countries,median ROC-AUC 0.90; beats MCDA,closest prior work; temporal-leak testing in their appendix unverified
+schenke2024lh2,hydrogen aviation,linear-optimisation techno-economics,low-traffic airports,on-site LH2 production cheapest at small demand; trucks above ~1000 t/a,motivates on-site H2 from airport solar
+hoelzen2022h2,hydrogen aviation,cost model of LH2 refuelling (trucks vs pipeline/hydrant),two 2050 airport scenarios,not recorded,airport H2 context
+michaud2024attainable,GIS rule-based siting,composite index: economic; infrastructure/high energy users; workforce,US,replicable US utility-solar suitability index (no quantitative result),US rule-based siting comparison

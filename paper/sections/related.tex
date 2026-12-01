@@ -1,4 +1,51 @@
 \section{Related Work}
-% M1. Areas: GIS rule-based solar siting (MCDA/AHP); mapping solar farms from satellites;
-% satellite foundation-model evaluations; time leakage and spatial cross-validation; hydrogen aviation.
-[To be written in M1.]
+% M1 first draft (2026-11-30), red-teamed. Claims about a cited paper are limited to what was read on its
+% landing page; papers read by title only are described by title only until their abstract is checked.
+
+\textbf{Rule-based solar siting.} Rule-based siting studies combine GIS layers with
+multi-criteria decision analysis; for example, Al Garni and Awasthi weight insolation,
+temperature, roads, mountains and protected areas with the analytic hierarchy process
+and find about 16\% of Saudi Arabia suitable for utility PV~\cite{algarni2017solar}.
+For the US, Michaud et al.\ build a replicable suitability index for utility-scale solar
+from economic, infrastructure and workforce factors~\cite{michaud2024attainable}.
+Such indices encode expert weights rather than learning from where farms were built;
+our rule baseline imitates them.
+
+\textbf{Mapping existing solar farms.} Kruitwagen et al.\ compiled a global inventory
+of photovoltaic generating units~\cite{kruitwagen2021global}. The US Large-Scale Solar
+Photovoltaic Database provides georectified polygons of 3,699 ground-mounted large-scale
+facilities, digitised from aerial imagery at EIA-860 locations~\cite{fujita2023uspvdb};
+we use it as labels. Mapping existing farms is a different question from predicting
+where farms will be built.
+
+\textbf{Earth-observation foundation models.} These include Prithvi-EO-2.0, a
+multi-temporal foundation model~\cite{szwarcman2024prithvi}; SatCLIP, a location encoder
+trained by matching satellite image features with coordinates, which improves nine
+geospatial tasks~\cite{klemmer2025satclip}; and AlphaEarth Foundations, an embedding
+field model aimed at mapping from sparse labels~\cite{brown2025alphaearth}. PANGAEA is a
+benchmark for such models~\cite{marsocci2024pangaea}. Closest to us, Rehman et
+al.~\cite{rehman2026global} train classifiers on AlphaEarth embeddings sampled two years
+before installation at 38,591 sites worldwide and report a median ROC-AUC of 0.90 across
+13 countries, above published MCDA. Our study differs in scope: US general-aviation
+airports, USPVDB labels, state-fold spatial cross-validation, AlphaEarth compared with
+Sentinel-2 features and a rule baseline, and a pre-registered test of the skill
+attributable to land clearing visible before a farm's opening date.
+
+\textbf{Leakage and structured validation.} Roberts et al.\ review cross-validation
+strategies for data with temporal, spatial, hierarchical or phylogenetic
+structure~\cite{roberts2017cross}. Meyer and Pebesma propose a dissimilarity index that
+delimits a model's area of applicability, inside which prediction error matches
+cross-validation error~\cite{meyer2021predicting}. Kapoor and Narayanan link leakage to
+a reproducibility crisis in ML-based science~\cite{kapoor2023leakage}; we treat land
+clearing before a farm's opening as a possible time leak. Because ROC plots can mislead
+on imbalanced data~\cite{saito2015precision}, we will report prevalence-adjusted
+precision alongside ROC summaries, and a positive-unlabelled
+correction~\cite{elkan2008learning}.
+
+\textbf{Airports and hydrogen.} Anurag et al.\ review FAA concerns for airport PV
+(glare, radar interference, airspace) and give a design procedure~\cite{anurag2017general}.
+For liquid hydrogen, Schenke et al.\ find on-site production cheapest at small demand
+for low-traffic airports~\cite{schenke2024lh2}, and Hoelzen et al.\ model refuelling
+costs (trucks versus pipeline and hydrant) for two 2050 airport
+scenarios~\cite{hoelzen2022h2}. These motivate our estimate of land and hydrogen
+potential near general-aviation airports.
