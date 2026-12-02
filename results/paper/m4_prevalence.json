@@ -1,0 +1,291 @@
+{
+ "milestone": "M4",
+ "preregistered": "FOLLOWUP2.md section M4",
+ "n": 20648,
+ "n_pos": 10416,
+ "n_neg": 10232,
+ "test_pos_share": 0.5044556373498644,
+ "reproduction_check_alphaearth": {
+  "oof_ap": {
+   "regenerated": 0.7894709956936816,
+   "published": 0.7894322978015184
+  },
+  "threshold": {
+   "regenerated": 0.9806350469589233,
+   "published": 0.9807578671115896
+  },
+  "recall_at_threshold": {
+   "regenerated": 0.013824884792626729,
+   "published": 0.013728878648233488
+  }
+ },
+ "environment": {
+  "sklearn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "prevalence_us": {
+  "uspvdb_snapshot": "uspvdb_snapshot_20261126.geojson.gz",
+  "n_facilities": 6611,
+  "array_area_m2_all": 2852104403.0,
+  "array_area_m2_conus_states": 2843163573.0,
+  "conus_land_km2": 7653006.0,
+  "land_source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010), https://www.census.gov/geographies/reference-files/2010/geo/state-area.html; sum of land area of the 48 contiguous states and DC",
+  "pi_us": 0.00037267766456736085,
+  "pi_us_conus_facilities_only": 0.0003715093876837415
+ },
+ "features": {
+  "alphaearth": {
+   "oof_ap": 0.7894709956936816,
+   "threshold_95_balanced": 0.9806350469589233,
+   "recall_at_95_balanced": 0.013824884792626729,
+   "by_prevalence": [
+    {
+     "pi": 0.5044556373498644,
+     "precision_at_fixed_threshold": 0.9536423841059603,
+     "recall_at_fixed_threshold": 0.013824884792626729,
+     "false_pos_at_fixed_threshold": 7,
+     "false_pos_poisson95": [
+      2.8143630515198654,
+      14.422675361702376
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.9089607890488324,
+      0.9808304651328137
+     ],
+     "recall_at_95_precision": 0.013824884792626729,
+     "false_pos_at_recall_95_point": 7,
+     "precision_at_recall_95_point_rule_of_three": 0.9536423841059603,
+     "precision_at_recall_0.5": 0.7976719252565477,
+     "auc_pr": 0.7894709956936816,
+     "pi_label": "as tested (test positive share)"
+    },
+    {
+     "pi": 0.5,
+     "precision_at_fixed_threshold": 0.9528480521496198,
+     "recall_at_fixed_threshold": 0.013824884792626729,
+     "false_pos_at_fixed_threshold": 7,
+     "false_pos_poisson95": [
+      2.8143630515198654,
+      14.422675361702376
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.907475125369752,
+      0.9804924679125906
+     ],
+     "recall_at_95_precision": 0.013824884792626729,
+     "false_pos_at_recall_95_point": 7,
+     "precision_at_recall_95_point_rule_of_three": 0.9528480521496198,
+     "precision_at_recall_0.5": 0.794780177101134,
+     "auc_pr": 0.7866359925739547,
+     "pi_label": "0.5"
+    },
+    {
+     "pi": 0.01,
+     "precision_at_fixed_threshold": 0.16951904438443316,
+     "recall_at_fixed_threshold": 0.013824884792626729,
+     "false_pos_at_fixed_threshold": 7,
+     "false_pos_poisson95": [
+      2.8143630515198654,
+      14.422675361702376
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.09013963147038312,
+      0.3367378587055926
+     ],
+     "recall_at_95_precision": 0.0022081413210445467,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.07069507895729744,
+     "precision_at_recall_0.5": 0.03764671253541337,
+     "auc_pr": 0.04709102827308129,
+     "pi_label": "0.01"
+    },
+    {
+     "pi": 0.001,
+     "precision_at_fixed_threshold": 0.01982719030188409,
+     "recall_at_fixed_threshold": 0.013824884792626729,
+     "false_pos_at_fixed_threshold": 7,
+     "false_pos_poisson95": [
+      2.8143630515198654,
+      14.422675361702376
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.009722271565506176,
+      0.04790246732577633
+     ],
+     "recall_at_95_precision": 0.0022081413210445467,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.0074823649227994,
+     "precision_at_recall_0.5": 0.003861729550609717,
+     "auc_pr": 0.006919226544800425,
+     "pi_label": "0.001"
+    },
+    {
+     "pi": 0.00037267766456736085,
+     "precision_at_fixed_threshold": 0.007477554662215648,
+     "recall_at_fixed_threshold": 0.013824884792626729,
+     "false_pos_at_fixed_threshold": 7,
+     "false_pos_poisson95": [
+      2.8143630515198654,
+      14.422675361702376
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.0036432279780869996,
+      0.01839392521976883
+     ],
+     "recall_at_95_precision": 0.0022081413210445467,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.002799907596868293,
+     "precision_at_recall_0.5": 0.0014417712474861335,
+     "auc_pr": 0.003970130798839897,
+     "pi_label": "pi_US"
+    }
+   ],
+   "pu": {
+    "c_by_fold": {
+     "0": 0.6573171992046738,
+     "1": 0.6789790164194568,
+     "2": 0.6637475747058138,
+     "3": 0.6717707658658586,
+     "4": 0.6711860005995238
+    },
+    "oof_ap_adjusted": 0.7878390949264018,
+    "threshold_95_adjusted": 1.4976634876646102,
+    "recall_at_95_adjusted": 0.0008640552995391706,
+    "share_adjusted_above_1": 0.3649748159628051,
+    "pooled_c": 0.6686001764517421,
+    "recall_at_95_pooled_c": 0.013824884792626729,
+    "implied_hidden_positives_among_negatives": 5162.817306447124
+   }
+  },
+  "sentinel2": {
+   "oof_ap": 0.6703190297295265,
+   "threshold_95_balanced": 0.9231835603713989,
+   "recall_at_95_balanced": 0.023329493087557603,
+   "by_prevalence": [
+    {
+     "pi": 0.5044556373498644,
+     "precision_at_fixed_threshold": 0.9529411764705882,
+     "recall_at_fixed_threshold": 0.023329493087557603,
+     "false_pos_at_fixed_threshold": 12,
+     "false_pos_poisson95": [
+      6.200575108722218,
+      20.96158504817696
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.9205885013747317,
+      0.9751181348356961
+     ],
+     "recall_at_95_precision": 0.023329493087557603,
+     "false_pos_at_recall_95_point": 12,
+     "precision_at_recall_95_point_rule_of_three": 0.9529411764705882,
+     "precision_at_recall_0.5": 0.6649642492339123,
+     "auc_pr": 0.6703190297295265,
+     "pi_label": "as tested (test positive share)"
+    },
+    {
+     "pi": 0.5,
+     "precision_at_fixed_threshold": 0.9521354324629849,
+     "recall_at_fixed_threshold": 0.023329493087557603,
+     "false_pos_at_fixed_threshold": 12,
+     "false_pos_poisson95": [
+      6.200575108722218,
+      20.96158504817696
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.919275737909574,
+      0.9746820176734897
+     ],
+     "recall_at_95_precision": 0.023329493087557603,
+     "false_pos_at_recall_95_point": 12,
+     "precision_at_recall_95_point_rule_of_three": 0.9521354324629849,
+     "precision_at_recall_0.5": 0.6609819121447028,
+     "auc_pr": 0.6664933128533439,
+     "pi_label": "0.5"
+    },
+    {
+     "pi": 0.01,
+     "precision_at_fixed_threshold": 0.1673134783935813,
+     "recall_at_fixed_threshold": 0.023329493087557603,
+     "false_pos_at_fixed_threshold": 12,
+     "false_pos_poisson95": [
+      6.200575108722218,
+      20.96158504817696
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.10316216361659934,
+      0.2799875279109074
+     ],
+     "recall_at_95_precision": 0.0032642089093701996,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.10108791668603838,
+     "precision_at_recall_0.5": 0.019313531552481764,
+     "auc_pr": 0.02950501730111353,
+     "pi_label": "0.01"
+    },
+    {
+     "pi": 0.001,
+     "precision_at_fixed_threshold": 0.019523438811802594,
+     "recall_at_fixed_threshold": 0.023329493087557603,
+     "false_pos_at_fixed_threshold": 12,
+     "false_pos_poisson95": [
+      6.200575108722218,
+      20.96158504817696
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.011270770314500484,
+      0.0371062232265998
+     ],
+     "recall_at_95_precision": 0.0032642089093701996,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.011021446783489371,
+     "precision_at_recall_0.5": 0.001947845262806816,
+     "auc_pr": 0.0061399876473613125,
+     "pi_label": "0.001"
+    },
+    {
+     "pi": 0.00037267766456736085,
+     "precision_at_fixed_threshold": 0.007361577973770076,
+     "recall_at_fixed_threshold": 0.023329493087557603,
+     "false_pos_at_fixed_threshold": 12,
+     "false_pos_poisson95": [
+      6.200575108722218,
+      20.96158504817696
+     ],
+     "precision_at_fixed_threshold_poisson95": [
+      0.004227630602414364,
+      0.014149470325395716
+     ],
+     "recall_at_95_precision": 0.0032642089093701996,
+     "false_pos_at_recall_95_point": 0,
+     "precision_at_recall_95_point_rule_of_three": 0.004133458781063266,
+     "precision_at_recall_0.5": 0.0007263507472309003,
+     "auc_pr": 0.004345087597823768,
+     "pi_label": "pi_US"
+    }
+   ],
+   "pu": {
+    "c_by_fold": {
+     "0": 0.5812276988092941,
+     "1": 0.5645413822909747,
+     "2": 0.5515204020924481,
+     "3": 0.5704299322760146,
+     "4": 0.581786825927522
+    },
+    "oof_ap_adjusted": 0.6678976682208915,
+    "threshold_95_adjusted": 1.6529430632779805,
+    "recall_at_95_adjusted": 0.022465437788018433,
+    "share_adjusted_above_1": 0.4090953118946145,
+    "pooled_c": 0.569900818657668,
+    "recall_at_95_pooled_c": 0.023329493087557603,
+    "implied_hidden_positives_among_negatives": 7860.864427978225
+   }
+  }
+ },
+ "caveats": [
+  "Negatives were drawn 2-20 km from farms (FOLLOWUP.md), not from all US land: precision at pi_US is precision on land like our negatives at the US share of solar land.",
+  "pi_US uses the 2026 stock of arrays; land that becomes a farm within two years is a smaller share, so precision for that use would be lower still.",
+  "The 95%-precision threshold was chosen on these same pooled scores (optimistic in-sample).",
+  "At pi <= 0.01, recall at 95% precision and most of the area under PR come from top-ranked points with no false positive among the test negatives; they reflect the negative sample size, not the model (FOLLOWUP2.md D2). The rule-of-three precision is a bound, itself optimistic (point picked for 0 FP, negatives clustered by farm).",
+  "PU (Elkan-Noto) assumptions do not hold: c ~ 0.67 implies about half the negatives would be hidden farms; the drop in recall after adjustment comes from fold-to-fold differences in c (FOLLOWUP2.md D3)."
+ ]
+}

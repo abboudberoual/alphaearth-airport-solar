@@ -1,0 +1,54 @@
+# Source: U.S. Census Bureau, "State Area Measurements and Internal Point Coordinates" (2010; boundaries as of 1 Jan 2010; MAF/TIGER), https://www.census.gov/geographies/reference-files/2010/geo/state-area.html (read 2 Dec 2026). Land area columns copied as printed.
+name,land_sq_mi,land_sq_km
+United States,3531905,9147593
+Alaska,570641,1477953
+Hawaii,6423,16635
+District of Columbia,61,158
+Alabama,50645,131171
+Arizona,113594,294207
+Arkansas,52035,134771
+California,155779,403466
+Colorado,103642,268431
+Connecticut,4842,12542
+Delaware,1949,5047
+Florida,53625,138887
+Georgia,57513,148959
+Idaho,82643,214045
+Illinois,55519,143793
+Indiana,35826,92789
+Iowa,55857,144669
+Kansas,81759,211754
+Kentucky,39486,102269
+Louisiana,43204,111898
+Maine,30843,79883
+Maryland,9707,25142
+Massachusetts,7800,20202
+Michigan,56539,146435
+Minnesota,79627,206232
+Mississippi,46923,121531
+Missouri,68742,178040
+Montana,145546,376962
+Nebraska,76824,198974
+Nevada,109781,284332
+New Hampshire,8953,23187
+New Jersey,7354,19047
+New Mexico,121298,314161
+New York,47126,122057
+North Carolina,48618,125920
+North Dakota,69001,178711
+Ohio,40861,105829
+Oklahoma,68595,177660
+Oregon,95988,248608
+Pennsylvania,44743,115883
+Rhode Island,1034,2678
+South Carolina,30061,77857
+South Dakota,75811,196350
+Tennessee,41235,106798
+Texas,261232,676587
+Utah,82170,212818
+Vermont,9217,23871
+Virginia,39490,102279
+Washington,66456,172119
+West Virginia,24038,62259
+Wisconsin,54158,140268
+Wyoming,97093,251470

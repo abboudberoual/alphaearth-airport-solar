@@ -138,4 +138,40 @@ potential dataset can be downloaded, our available-land capacity per airport is 
 median, the paper says the 20 airports overstate typical potential.
 
 ## Deviations after running
-(none yet)
+**D1 (2 Dec 2026, 21:50 UTC, M4; written before any M4 result was read).** The pre-registered check "regenerated
+summary values must reproduce the published ones" cannot be met to the last digit: re-running the unchanged
+`train.final_model` code on the unchanged data in today's environment (scikit-learn 1.9.1, numpy 2.5.3; the
+version used on 26 Nov was not recorded) gives out-of-fold AP 0.78947 vs 0.78943 published, 95%-precision
+threshold 0.98064 vs 0.98076, recall at that threshold 0.01382 vs 0.01373 (144 vs 143 of 10,416 positives).
+The folds are identical to the frozen ones, so the gap is solver numerics. Tolerance adopted for M3 and M4:
+AP and threshold within 0.001, recall at threshold within 2 positives. Values outside it stop the analysis.
+M4 uses today's regenerated scores; the published final-model threshold is not replaced on the results page.
+
+**D2 (2 Dec 2026, about 22:00 UTC, M4; added AFTER the first M4 results were seen).** Two things the plan did not
+anticipate. (a) At pi = 0.01 and below, "recall at 95% precision" is reached only by the top-scored points that
+have no false positive among the 10,232 test negatives, so it is set by the size of the negative sample, not by the
+model. Added (descriptive, no pass mark): the number of false positives at each reported point, and the precision
+when an observed false-positive rate of 0 is replaced by its 95% "rule of three" upper bound (3 / 10,232).
+(b) The plan said the positive-unlabelled adjustment "does not change the ranking (AP is unchanged by
+construction)". That holds within a fold, but c differs between the five folds, so the pooled ranking (and pooled
+AP) changes slightly. The adjustment is reported as specified, with this note; nothing else was changed.
+Caveat stated now for the paper: the negatives were drawn 2-20 km from farms (FOLLOWUP.md), not from all US land,
+so precision at pi_US is "precision on land like our negatives at the US share of solar land", not on random land.
+
+**D3 (2 Dec 2026, about 22:15 UTC, M4; after an independent red-team review of the M4 results).** Corrections and
+additions, none changing a pre-registered quantity:
+- D1, made more precise: the 0.001 tolerance was set after the gap was seen (it is about 25 times the gap), and M4
+  re-implements the final-model procedure on the frozen folds in `prevalence.py` rather than calling
+  `train.final_model`. The red team found the gap matches the effect of solver convergence (lbfgs at tol 1e-4 is not
+  fully converged; changing only tol moves AP by about 1e-4 and recall by 1-2 positives), so "most likely solver
+  numerics" replaces "solver numerics".
+- The pi = 0.5 row is not the as-tested value (the test share is 0.5045); an "as tested" row at the test share is
+  added and the 0.5 row is relabelled.
+- Exact 95% Poisson intervals on the false-positive count at the fixed threshold, and the precision range they give,
+  are added (only 7 and 12 false positives sit behind the fixed-threshold precision).
+- Area under PR at pi <= 0.01 falls under D2(a) (mostly the top run without false positives), so the AlphaEarth vs
+  Sentinel-2 comparison of that area is not interpreted.
+- PU variant: with one pooled c the recall at 95% precision is unchanged, so the drop under per-fold c (D2(b)) comes
+  only from fold-to-fold differences in c, not from the PU idea. c ~ 0.67 implies about half the negatives would
+  be hidden farms, so the Elkan-Noto assumption does not hold here; reported as such, with the pooled-c value.
+- Out-of-fold scores are now saved with 10 significant digits (6 created ties).
