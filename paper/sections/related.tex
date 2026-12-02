@@ -1,6 +1,7 @@
 \section{Related Work}
 % M1 first draft (2026-11-30), red-teamed. Claims about a cited paper are limited to what was read on its
 % landing page; papers read by title only are described by title only until their abstract is checked.
+% Batch 3 (2026-12-02): abstracts read for Kruitwagen, AlphaEarth, Roberts, Kapoor (arXiv v1), Prithvi-EO-2.0, PANGAEA.
 % Batch 2 (2026-12-01): Rehman et al. details from their PDF; new citations from abstracts read on checked pages.
 
 \textbf{Rule-based solar siting.} Rule-based siting studies combine GIS layers with
@@ -19,8 +20,10 @@ Such indices encode expert weights rather than learning from where farms were bu
 our rule baseline imitates them, with open land taken from ESA
 WorldCover~\cite{zanaga2022worldcover}.
 
-\textbf{Mapping existing solar farms.} Kruitwagen et al.\ compiled a global inventory
-of photovoltaic generating units~\cite{kruitwagen2021global}. The US Large-Scale Solar
+\textbf{Mapping existing solar farms.} Kruitwagen et al.\ combined machine learning with a
+longitudinal corpus of remote-sensing imagery to locate and verify 68,661 PV facilities worldwide,
+enriched with installation date and prior land cover; most were built on
+cropland~\cite{kruitwagen2021global}. The US Large-Scale Solar
 Photovoltaic Database provides georectified polygons of 3,699 ground-mounted large-scale
 facilities, digitised from aerial imagery at EIA-860 locations~\cite{fujita2023uspvdb};
 we use it as labels. Deep-learning detectors have mapped PV across the
@@ -34,13 +37,20 @@ where farms will be built.
 satellite imagery includes masked autoencoders with temporal and spectral
 encodings~\cite{cong2022satmae}, large Sentinel-1/2 pretraining
 corpora~\cite{wang2023ssl4eo}, and Prithvi, whose fine-tuning converges faster than from random initialisation and
-keeps its accuracy with much less labelled data~\cite{jakubik2023foundation}, followed by Prithvi-EO-2.0, a
-multi-temporal foundation model~\cite{szwarcman2024prithvi}; SatCLIP, a location encoder
+keeps its accuracy with much less labelled data~\cite{jakubik2023foundation}, followed by Prithvi-EO-2.0, trained on
+4.2 million Harmonized Landsat Sentinel-2 time series with temporal and location
+embeddings~\cite{szwarcman2024prithvi}; SatCLIP, a location encoder
 trained by matching satellite image features with coordinates, which improves nine
 geospatial tasks~\cite{klemmer2025satclip}; and AlphaEarth Foundations, an embedding
-field model aimed at mapping from sparse labels~\cite{brown2025alphaearth}, distributed
-through Google Earth Engine~\cite{gorelick2017gee}. PANGAEA is a
-benchmark for such models~\cite{marsocci2024pangaea}. Closest to us, Rehman et
+field model for mapping from sparse labels whose embeddings, the authors report, were the only
+ones to consistently outperform a set of well-known featurisation approaches across diverse
+mapping evaluations without retraining; global annual embeddings for 2017--2024 are
+released~\cite{brown2025alphaearth} and distributed
+through Google Earth Engine~\cite{gorelick2017gee}. The PANGAEA benchmark, which predates AlphaEarth, finds that popular geospatial
+foundation models do not consistently outperform supervised baselines such as a UNet,
+including when labels are limited~\cite{marsocci2024pangaea}; we therefore compare
+AlphaEarth with supervised models on Sentinel-2 features, and add a rule baseline as a
+non-learned reference. Closest to us, Rehman et
 al.~\cite{rehman2026global} train classifiers on AlphaEarth embeddings sampled two years
 before installation at 38,591 sites worldwide and report a median ROC-AUC of 0.90 across
 13 countries on installations from 2021 onward, above published MCDA. They evaluate on later installations, including a
@@ -50,15 +60,19 @@ airports, USPVDB labels, state-fold spatial cross-validation, AlphaEarth compare
 Sentinel-2 features and a rule baseline, and a pre-registered test of the skill
 attributable to land clearing visible before a farm's opening date.
 
-\textbf{Leakage and structured validation.} Roberts et al.\ review cross-validation
-strategies for data with temporal, spatial, hierarchical or phylogenetic
-structure~\cite{roberts2017cross}. Ignoring spatial structure overstates the skill of
+\textbf{Leakage and structured validation.} Roberts et al.\ argue that random
+cross-validation underestimates predictive error for data with temporal, spatial,
+hierarchical or phylogenetic structure and recommend block cross-validation wherever such
+dependence exists, with blocks chosen to avoid unintended extrapolation~\cite{roberts2017cross};
+our state folds are spatial blocks, which may require some extrapolation across states. Ignoring spatial structure overstates the skill of
 large-scale ecological mapping models~\cite{ploton2020spatial}; in remote sensing, spatial
 dependence between training and test samples inflates accuracy~\cite{karasiak2022spatial},
 by up to 28\% for CNNs in one study~\cite{kattenborn2022spatially}. Meyer and Pebesma propose a dissimilarity index that
 delimits a model's area of applicability, inside which prediction error matches
-cross-validation error~\cite{meyer2021predicting}. Kapoor and Narayanan link leakage to
-a reproducibility crisis in ML-based science~\cite{kapoor2023leakage}; we treat land
+cross-validation error~\cite{meyer2021predicting}. Kapoor and Narayanan find leakage errors
+across many fields that adopted ML, propose a taxonomy of leakage types and model info
+sheets to catch them~\cite{kapoor2023leakage}; % summary from arXiv 2207.07048v1 preprint
+ we treat land
 clearing before a farm's opening as a possible time leak. Disturbance can be dated from
 Landsat time series by temporal segmentation~\cite{kennedy2010landtrendr}, break
 detection~\cite{verbesselt2010bfast} or continuous change detection~\cite{zhu2014ccdc}. Because ROC plots can mislead

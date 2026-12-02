@@ -1,14 +1,14 @@
 citation_key,area,method,data,finding,relevance
-kruitwagen2021global,mapping solar farms,title only (abstract not yet read),title only,global inventory of PV generating units (title),mapping vs predicting contrast
-brown2025alphaearth,foundation models,embedding field model (title),title only,aimed at mapping from sparse labels (title),the embeddings we test
-roberts2017cross,spatial/temporal CV,review of CV strategies for structured data (title),title only,title only,justifies state-fold CV
+kruitwagen2021global,mapping solar farms,ML on a longitudinal remote-sensing image corpus with cloud computing,global commercial/industrial/utility PV >10 kW,"68,661 facilities located and verified; est. 423 GW (-75/+77) end-2018; most on cropland (historic land cover), then aridland and grassland",mapping vs predicting contrast; installation dates and prior land cover
+brown2025alphaearth,foundation models,"embedding field model combining spatial, temporal and measurement context from multiple sources",global annual embedding dataset 2017-2024,only embeddings to consistently outperform a set of well-known featurisation approaches across diverse mapping evaluations without retraining (no numbers in abstract),the embeddings we test
+roberts2017cross,spatial/temporal CV,review + simulations + case studies of block vs random CV,ecological data with dependence structures,random CV underestimates error; block CV nearly universally more appropriate when predicting to new data; blocking must avoid unintended extrapolation,justifies state-fold CV
 fujita2023uspvdb,mapping solar farms,manual digitising from aerial imagery at EIA-860 locations,3699 US ground-mounted large-scale PV facilities,georectified US PV polygon database,our positive labels (USPVDB)
-kapoor2023leakage,leakage,title only,title only,links leakage to a reproducibility crisis (title),frames the construction time leak
+kapoor2023leakage,leakage,literature survey of leakage across ML-based science; taxonomy of leakage types; model info sheets,papers in fields adopting ML; civil-war prediction case study,leakage errors found across many fields; in the case study complex models claimed to beat logistic regression failed to reproduce (abstract read from arXiv 2207.07048v1),frames the construction time leak
 elkan2008learning,evaluation,positive-unlabelled learning theory,not recorded,PU classifier probabilities differ from true ones by a constant factor,M4 PU correction (pre-registered)
 saito2015precision,evaluation,not recorded,imbalanced classification,ROC can mislead under imbalance; PR more informative,M4 prevalence-adjusted precision
 klemmer2025satclip,foundation models,location encoder matching satellite image features with coordinates,not recorded,improves nine geospatial tasks,alternative embedding family
-szwarcman2024prithvi,foundation models,multi-temporal foundation model (title),title only,title only,related-work contrast
-marsocci2024pangaea,foundation models,benchmark of geospatial foundation models (title),title only,title only,evaluation context
+szwarcman2024prithvi,foundation models,multi-temporal foundation model with temporal and location embeddings,4.2M global time-series samples from HLS at 30 m,8% better than Prithvi-EO-1.0 on GEO-Bench; beats six other GFMs,related-work contrast
+marsocci2024pangaea,foundation models,"standardised benchmark across datasets, tasks, resolutions, sensors, temporalities; incl. limited labels","diverse datasets spanning tasks, resolutions, sensors and temporalities","GFMs do not consistently outperform supervised baselines (e.g. UNet, vanilla ViT)",evaluation context; why a supervised Sentinel-2 baseline matters
 algarni2017solar,GIS rule-based siting,GIS + AHP weighted suitability index,Saudi Arabia: insolation; temperature; roads; mountains; protected areas,~16% (300000 km2) suitable for utility PV,classic MCDA baseline that M2 rules imitate
 meyer2021predicting,spatial/temporal CV,dissimilarity index and area of applicability,not recorded,error inside AOA matches CV error,caveat on transfer to new airports
 anurag2017general,airports and energy,reviews FAA concerns; measures panel reflectivity; design procedure,one airport case study (CMX),not recorded,airport PV constraints (glare/radar/airspace)
@@ -38,4 +38,4 @@ zhu2014ccdc,change detection,CCDC harmonic models plus random forest,Landsat 198
 karasiak2022spatial,leakage/validation,comparison of CV strategies,Sentinel-2; forest classes,spatial leave-one-out CV less biased,supports spatial CV for EO classifiers
 kattenborn2022spatially,leakage/validation,random vs spatially blocked hold-out for CNNs,UAV imagery; tree species,random hold-out overestimates performance by up to 28%,quantifies inflation from autocorrelation
 gorelick2017gee,foundation models,cloud geospatial computing platform (title and venue only),not recorded,not recorded,platform used for all embedding and EE work
-zanaga2022worldcover,rule-based siting,global 10 m land-cover map (dataset),Sentinel-1/2; year 2021,not recorded,source of the "open land" rule (M2)
+zanaga2022worldcover,rule-based siting,global 10 m land-cover map (dataset),Sentinel-1/2; year 2021,not recorded,"source of the ""open land"" rule (M2)"
