@@ -111,3 +111,135 @@ def save_lines(e1, e2, points_parquet, out_csv):
     assert not c1[pts.pid].any(), "an all-line distance hit the cap"
     out.to_csv(out_csv, index=False, float_format="%.2f")
     return out
+
+
+# ---------- scoring (no Earth Engine; FOLLOWUP2.md M2 as amended by deviation D4: no slope) ----------
+def rule_features(df, lines_csv, dist_col="line_km"):
+    """Rule inputs per row: log(1 + km to a line) and WorldCover one-hot (classes fixed from all points)."""
+    d = pd.read_csv(lines_csv).set_index("pid")
+    out = pd.DataFrame(index=df.index)
+    out["log_line"] = np.log1p(d.loc[df.pid, dist_col].values)
+    for c in sorted(df.worldcover.unique()):
+        out[f"wc{c}"] = (df.worldcover.values == c).astype(float)
+    return out
+
+
+def rule_scores(df, lines_csv):
+    """Untrained rule score (D4): binary open AND <= 2 km, and the 0-2 count of rules met."""
+    d = pd.read_csv(lines_csv).set_index("pid").loc[df.pid, "line_km"].values
+    is_open = df.worldcover.isin(OPEN_LAND).values
+    near = d <= LINE_MAX_KM
+    return (is_open & near).astype(float), is_open.astype(float) + near.astype(float)
+
+
+def _ci(d):
+    from scipy import stats
+    d = np.asarray(d, float); h = stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d))
+    return {"mean": float(d.mean()), "ci95": [float(d.mean() - h), float(d.mean() + h)], "per_fold": [float(x) for x in d]}
+
+
+def evaluate(data_dir="data", res_dir="results", offset=-2):
+    """Fit every M2 model on the main study's training rows and score on held-out state folds."""
+    import os
+    from sklearn.metrics import average_precision_score as AP, roc_auc_score as AUC
+    from . import train as T
+    df, _, _ = T.load(data_dir, offset)
+    frozen = json.load(open(os.path.join(res_dir, "train_meta.json")))["folds"]
+    assert T.assign_folds(df) == frozen, "folds differ from the frozen ones"
+    df["fold"] = df.p_state.map(frozen)
+    lines_csv = os.path.join(res_dir, "paper", "m2_line_distance.csv")
+    R = rule_features(df, lines_csv); R230 = rule_features(df, lines_csv, "line230_km")
+    E = df[C.EMB_BANDS]
+    feats = {"alphaearth": E.values, "rule_logistic": R.values, "rules_alphaearth": pd.concat([E, R], axis=1).values,
+             "rule_logistic_230": R230.values, "rules_alphaearth_230": pd.concat([E, R230], axis=1).values}
+    rb, rc = rule_scores(df, lines_csv)
+    grp = {"all": np.ones(len(df), bool), "open2019_21": df.p_year.between(2019, 2021).values,
+           "open2022_24": df.p_year.between(2022, 2024).values}
+
+    def score(y, p, g):
+        keep = (y == 0) | g          # this group's positives vs all negatives of the fold
+        return AP(y[keep], p[keep]), AUC(y[keep], p[keep]), int((y[keep] == 1).sum())
+
+    rows = []
+    for k in range(C.N_FOLDS):
+        tr, te = df[df.fold != k], (df.fold == k).values
+        y = df.label.values[te]
+        for name, s in (("rule_binary", rb), ("rule_count", rc)):
+            for gname, g in grp.items():
+                ap, auc, npos = score(y, s[te], g[te])
+                rows.append(dict(features=name, n_labels=0, fold=k, seed=-1, group=gname, ap=ap, auc=auc, n_pos=npos))
+        for n in C.LABEL_SIZES:
+            for seed in C.SEEDS:
+                idx = T.draw_training_rows(tr, n, np.random.default_rng(100000 * k + 10 * n + seed))
+                ytr = df.loc[idx, "label"].values
+                for fname, X in feats.items():
+                    p = T.models(seed)["logreg"].fit(X[idx], ytr).predict_proba(X[te])[:, 1]
+                    for gname, g in grp.items():
+                        ap, auc, npos = score(y, p, g[te])
+                        rows.append(dict(features=fname, n_labels=n, fold=k, seed=seed, group=gname, ap=ap, auc=auc, n_pos=npos))
+        print("fold", k, "done", flush=True)
+    runs = pd.DataFrame(rows)
+    out_dir = os.path.join(res_dir, "paper"); os.makedirs(out_dir, exist_ok=True)
+    runs.to_csv(os.path.join(out_dir, "m2_runs.csv"), index=False, float_format="%.6f")
+
+    # reproduction check (D4): AlphaEarth AP must match the main study's runs within 0.001 per fold and size
+    pub = pd.read_csv(os.path.join(res_dir, "label_efficiency_runs.csv"))
+    pub = pub[(pub.offset == offset) & (pub.features == "alphaearth") & (pub.model == "logreg")]
+    mine = runs[(runs.features == "alphaearth") & (runs.group == "all")]
+    m = mine.merge(pub, on=["n_labels", "fold", "seed"], suffixes=("", "_pub"))
+    repro = {"n_compared": int(len(m)), "max_abs_diff_run": float((m.ap - m.ap_pub).abs().max()),
+             "max_abs_diff_fold_mean": float((m.groupby(["n_labels", "fold"]).ap.mean()
+                                              - m.groupby(["n_labels", "fold"]).ap_pub.mean()).abs().max())}
+    repro["within_tolerance"] = bool(repro["max_abs_diff_fold_mean"] <= 0.001)
+
+    def fold_mean(f, n, g="all", metric="ap"):
+        r = runs[(runs.features == f) & (runs.n_labels == n) & (runs.group == g)]
+        return r.groupby("fold")[metric].mean().sort_index().values
+
+    def verdict(c):
+        lo, hi = c["ci95"]
+        return "beats" if c["mean"] > 0 and lo > 0 else ("loses" if c["mean"] < 0 and hi < 0 else "matches")
+
+    res = {"deviation": "D4 (no slope)", "offset": offset, "n_rows": int(len(df)), "reproduction": repro, "groups": {}}
+    for g in grp:
+        cmp = {}
+        for suf in ("", "_230"):
+            rl, ra = "rule_logistic" + suf, "rules_alphaearth" + suf
+            c1 = _ci(fold_mean("alphaearth", 1000, g) - fold_mean(rl, 1000, g)); c1["verdict"] = verdict(c1)
+            c2 = _ci(fold_mean("alphaearth", 100, g) - fold_mean(rl, 1000, g)); c2["verdict"] = verdict(c2)
+            c3 = _ci(fold_mean(ra, 1000, g) - fold_mean("alphaearth", 1000, g))
+            c3["adds"] = bool(c3["mean"] > 0.02 and c3["ci95"][0] > 0)
+            cmp["primary_ae1000_minus_rl1000" + suf] = c1
+            cmp["ae100_minus_rl1000" + suf] = c2
+            cmp["rae1000_minus_ae1000" + suf] = c3
+        ca = _ci(fold_mean("alphaearth", 1000, g, "auc") - fold_mean("rule_logistic", 1000, g, "auc")); ca["verdict"] = verdict(ca)
+        cmp["auc_ae1000_minus_rl1000"] = ca
+        for rs in ("rule_binary", "rule_count"):
+            c = _ci(fold_mean("alphaearth", 1000, g) - fold_mean(rs, 0, g)); c["verdict"] = verdict(c)
+            cmp[f"ae1000_minus_{rs}"] = c
+        table = {}
+        for f in list(feats) + ["rule_binary", "rule_count"]:
+            for n in ([0] if f.startswith("rule_") and f in ("rule_binary", "rule_count") else C.LABEL_SIZES):
+                table[f"{f}@{n}"] = {"ap": float(fold_mean(f, n, g).mean()), "auc": float(fold_mean(f, n, g, "auc").mean())}
+        npos = runs[(runs.features == "rule_binary") & (runs.group == g)].n_pos.sum()
+        pos = df[(df.label == 1) & grp[g]]
+        neg_g = df[(df.label == 0) & grp[g]]      # negatives sampled around this group's farms (control)
+        wc = {int(k): float(v) for k, v in pos.worldcover.value_counts(normalize=True).items()}
+        res["groups"][g] = {"n_pos_test_total": int(npos), "comparisons": cmp, "mean_over_folds": table,
+                            "worldcover_share_of_positives": wc,
+                            "grass_share_of_negatives_near_group": float((neg_g.worldcover == 30).mean())}
+    res["worldcover_share_of_negatives"] = {int(k): float(v) for k, v in
+                                            df[df.label == 0].worldcover.value_counts(normalize=True).items()}
+    json.dump(res, open(os.path.join(out_dir, "m2_result.json"), "w"), indent=1)
+    pd.DataFrame([dict(group=g, model=k.split("@")[0], n_labels=int(k.split("@")[1]), ap_mean_over_folds=round(v["ap"], 4),
+                       roc_auc_mean_over_folds=round(v["auc"], 4))
+                  for g, G in res["groups"].items() for k, v in G["mean_over_folds"].items()]
+                 ).to_csv(os.path.join(out_dir, "m2_table.csv"), index=False)
+    return res
+
+
+if __name__ == "__main__":
+    r = evaluate()
+    print(json.dumps(r["reproduction"], indent=1))
+    for g, v in r["groups"].items():
+        print(g, {k: (round(c["mean"], 4), [round(x, 4) for x in c["ci95"]], c.get("verdict", c.get("adds"))) for k, c in v["comparisons"].items()})

@@ -60,6 +60,7 @@ def collect():
         "FwdNFarms": _int(fb["n_farms"]), "FwdAp": _f(fb["ap_2025"]),
     }
     n.update(m4())
+    n.update(m2())
     return n
 
 
@@ -106,6 +107,30 @@ def m4():
         # PU: recall at 95% precision after per-fold Elkan-Noto adjustment (%)
         "MFourPuRecallAe": pct(j["features"]["alphaearth"]["pu"]["recall_at_95_adjusted"], 2),
     }
+
+
+def m2():
+    """M2 rule baseline without slope (FOLLOWUP2.md M2, deviation D4), from results/paper/m2_result.json."""
+    j = _j("paper", "m2_result.json")
+    assert j["reproduction"]["within_tolerance"]
+    out = {}
+    for g, tag in (("all", "All"), ("open2019_21", "Early"), ("open2022_24", "Late")):
+        G = j["groups"][g]; c = G["comparisons"]; t = G["mean_over_folds"]
+        for key, name in (("primary_ae1000_minus_rl1000", "Prim"), ("ae100_minus_rl1000", "Hund"),
+                          ("rae1000_minus_ae1000", "Adds"), ("primary_ae1000_minus_rl1000_230", "PrimTwoThirty"),
+                          ("ae100_minus_rl1000_230", "HundTwoThirty"), ("auc_ae1000_minus_rl1000", "Auc")):
+            out[f"MTwo{name}{tag}"] = _f(c[key]["mean"])
+            for b, v in (("Lo", c[key]["ci95"][0]), ("Hi", c[key]["ci95"][1])):
+                out[f"MTwo{name}{tag}{b}"] = _f(v, 4 if abs(v) < 0.0005 else 3)   # avoid printing "-0.000"
+        for f, name in (("alphaearth@1000", "Ae"), ("alphaearth@100", "AeHund"), ("rule_logistic@1000", "Rl"),
+                        ("rules_alphaearth@1000", "Rae"), ("rule_count@0", "Count"), ("rule_binary@0", "Bin")):
+            out[f"MTwoAp{name}{tag}"] = _f(t[f]["ap"])
+        out[f"MTwoNPos{tag}"] = _int(G["n_pos_test_total"])
+        out[f"MTwoGrassNegPct{tag}"] = _f(100 * G["grass_share_of_negatives_near_group"], 0)
+        out[f"MTwoGrassPct{tag}"] = _f(100 * G["worldcover_share_of_positives"].get("30", 0), 0)  # class 30 = grassland
+    out["MTwoGrassPctNeg"] = _f(100 * j["worldcover_share_of_negatives"].get("30", 0), 0)
+    out["MTwoReproMax"] = _f(j["reproduction"]["max_abs_diff_fold_mean"], 5)
+    return out
 
 
 def write(out=OUT):

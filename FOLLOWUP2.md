@@ -199,3 +199,15 @@ planned in the 1-2 Dec log entries, M2 is run now without slope:
   AlphaEarth "beats" result is against flat-agnostic rules and the paper must say so. If Earth Engine works
   before M6, the pre-registered slope version is run as written above and reported next to this one; this
   no-slope version is not replaced.
+
+**D5 (3 Dec 2026, about 18:30 UTC, M2; after the M2 results and an independent red-team review).** Corrections,
+none changing a pre-registered quantity or pass mark:
+- D4's times are wrong: it says "17:50 UTC" and "checked again today at 17:45 UTC", but D4 was committed at
+  17:40 UTC (commit f6757aa); the Earth Engine check was at about 17:38 UTC. The order is unchanged: D4 was pushed
+  before any M2 model was fitted (first M2 results written about 17:42 UTC). D4 itself is left as written.
+- The scoring code (`baseline_rules.rule_features`, `rule_scores`, `evaluate`) was written after D4 was committed
+  and is committed together with the results, not before them.
+- Added after the results were seen (descriptive, no pass mark): the AlphaEarth minus rule-logistic difference in
+  ROC AUC per group (the pre-registration asked for ROC AUC for every model; it is now in the text), and the
+  grassland share of negatives sampled around each opening-year group, as a control for regional mix.
+- The WorldCover class-80 (water) indicator marks positives only (21 points); kept as pre-registered.

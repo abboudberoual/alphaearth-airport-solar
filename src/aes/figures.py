@@ -181,7 +181,35 @@ def fig_prevalence(res="results/paper", out="paper/fig"):
     _save(fig, out, "fig_m4_prevalence")
 
 
+def fig_m2_rules(res="results/paper", out="paper/fig"):
+    """M2 (deviation D4, no slope): AP per held-out fold mean for each model, all farms and by opening year.
+    Bars are 95% t-intervals across the 5 folds; values are checked against m2_result.json."""
+    import numpy as np
+    from scipy import stats
+    runs = pd.read_csv(os.path.join(res, "m2_runs.csv")); m2 = json.load(open(os.path.join(res, "m2_result.json")))
+    models = [("rule_count", 0, GREY, "Rule count (no training)"), ("rule_logistic", 1000, ORANGE, "Rule logistic, 1,000 labels"),
+              ("alphaearth", 1000, BLUE, "AlphaEarth, 1,000 labels"), ("rules_alphaearth", 1000, INK, "Rules + AlphaEarth, 1,000")]
+    groups = [("all", "All farms"), ("open2019_21", "Opened 2019-21\n(WorldCover after build)"),
+              ("open2022_24", "Opened 2022-24\n(WorldCover before opening)")]
+    fig, ax = plt.subplots(figsize=(3.45, 2.6))
+    for gi, (g, _) in enumerate(groups):
+        for mi, (f, n, col, lab) in enumerate(models):
+            r = runs[(runs.features == f) & (runs.n_labels == n) & (runs.group == g)].groupby("fold").ap.mean()
+            assert abs(r.mean() - m2["groups"][g]["mean_over_folds"][f"{f}@{n}"]["ap"]) < 1e-5  # runs CSV holds 6 decimals
+            h = stats.t.ppf(0.975, len(r) - 1) * r.std(ddof=1) / np.sqrt(len(r))
+            yv = gi - 0.27 + 0.18 * mi
+            ax.errorbar(r.mean(), yv, xerr=h, fmt="o", color=col, ms=4.5, lw=1.2, capsize=0,
+                        label=lab if gi == 0 else None)
+    ax.set_yticks(range(len(groups))); ax.set_yticklabels([t for _, t in groups], fontsize=7.5)
+    ax.invert_yaxis(); ax.set_xlim(0.35, 0.9)
+    ax.set_xlabel("Average precision (held-out states)", fontsize=8.5)
+    ax.tick_params(axis="x", labelsize=7.5); ax.grid(axis="x", color="#e6eaef", lw=.6); ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=6.4, loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=2, handletextpad=0.3)
+    os.makedirs(out, exist_ok=True)
+    _save(fig, out, "fig_m2_rules")
+
+
 if __name__ == "__main__":
     os.makedirs("docs/fig", exist_ok=True)
-    fig_label_efficiency(); fig_site_over_time(); fig_airport(); fig_harder(); fig_supply(); fig_prevalence()
+    fig_label_efficiency(); fig_site_over_time(); fig_airport(); fig_harder(); fig_supply(); fig_prevalence(); fig_m2_rules()
     print("figures written to docs/fig")

@@ -7,7 +7,44 @@ precision \numApAeHundred{}, against \numApSTwoThousand{} for Sentinel-2 feature
 \numHypCiHigh{}). The interval includes zero, so by the pre-registered rule AlphaEarth \emph{matches} rather
 than beats the baseline. [Text to be finalised in M6.]
 \subsection{Rule-based baseline (M2)}
-[Pending M2.]
+GIS siting studies look for flat, open land near a power line. Earth Engine was unavailable when this test ran, so
+slope is missing (a deviation recorded before any model was scored): the rules here are open land (ESA WorldCover
+2021) and distance to the nearest transmission line (HIFLD). A logistic model on these features, trained on the same
+1{,}000 labels and scored on the same held-out states, reached average precision \numMTwoApRlAll{}, against
+\numMTwoApAeAll{} for AlphaEarth (Fig.~\ref{fig:rules}). The difference, \numMTwoPrimAll{} (95\% interval
+\numMTwoPrimAllLo{} to \numMTwoPrimAllHi{}), just includes zero, so by the pre-registered rule AlphaEarth only
+\emph{matches} the rules (a borderline call: AlphaEarth was ahead in four of five folds); with 100 labels it loses (\numMTwoHundAll{}, \numMTwoHundAllLo{} to \numMTwoHundAllHi{}).
+On ROC AUC the gap is \numMTwoAucAll{} (\numMTwoAucAllLo{} to \numMTwoAucAllHi{}). Untrained rule scores were
+weaker (\numMTwoApCountAll{} for the count of rules met).
+
+Most of the rules' strength is consistent with a leak we flagged in advance. WorldCover shows land in 2021, after farms that
+opened in 2019--2021 were built: \numMTwoGrassPctEarly{}\% of their points are mapped as grassland, against
+\numMTwoGrassPctLate{}\% for farms opening in 2022--2024, while negatives sampled around either group are
+\numMTwoGrassNegPctEarly{}\% and \numMTwoGrassNegPctLate{}\% grassland. For the early farms
+AlphaEarth and the rules are level (\numMTwoPrimEarly{}, \numMTwoPrimEarlyLo{} to \numMTwoPrimEarlyHi{}). For farms
+that opened after the WorldCover map was made, AlphaEarth beats the rules by \numMTwoPrimLate{} (\numMTwoPrimLateLo{}
+to \numMTwoPrimLateHi{}; ROC AUC \numMTwoAucLate{}, \numMTwoAucLateLo{} to \numMTwoAucLateHi{}), and with 100
+labels it already matches the rule model with 1{,}000. A gradual shift of new farms from grassland towards
+cropland would produce part of this pattern too; without land cover from before construction we cannot fully
+separate the two. Adding the rule
+features to AlphaEarth raises average precision by \numMTwoAddsAll{} overall, but by only \numMTwoAddsLate{}
+(\numMTwoAddsLateLo{} to \numMTwoAddsLateHi{}) for the later farms, so what the rules add is mostly the post-build
+land cover. Using only lines of 230\,kV or more (pre-registered, because some smaller lines may be a farm's own connection)
+makes the rules weaker and flips the verdict to \emph{beats} (\numMTwoPrimTwoThirtyAll{},
+\numMTwoPrimTwoThirtyAllLo{} to \numMTwoPrimTwoThirtyAllHi{}; with 100 labels, matches: \numMTwoHundTwoThirtyAll{},
+\numMTwoHundTwoThirtyAllLo{} to \numMTwoHundTwoThirtyAllHi{}); this fits that concern, though the 230\,kV distance is
+also simply a coarser feature.
+Without slope, these rules are weaker than a full GIS rule set; the comparison is with flat-agnostic rules.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_m2_rules.pdf}
+\caption{Average precision on held-out states for rule-based models (open land, distance to a line; no slope)
+and AlphaEarth, for all farms and by opening year. Points: mean over the five state folds; bars: 95\% t-interval
+of that mean across folds (the paired differences in the text have narrower intervals). The two groups have
+different numbers of positives against the same negatives, so levels are compared within a group, not across.}
+\label{fig:rules}
+\end{figure}
 \subsection{Time leak (M3)}
 [Pending M3.]
 \subsection{Realistic prevalence (M4)}
