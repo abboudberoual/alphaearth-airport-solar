@@ -11,4 +11,41 @@ than beats the baseline. [Text to be finalised in M6.]
 \subsection{Time leak (M3)}
 [Pending M3.]
 \subsection{Realistic prevalence (M4)}
-[Pending M4.]
+Our test sets are about half solar; real land is not. Using pooled out-of-fold scores from the held-out state
+groups, we recomputed precision for a lower share of solar land $\pi$ as
+$\mathrm{TPR}\,\pi/(\mathrm{TPR}\,\pi + \mathrm{FPR}\,(1-\pi))$ (Fig.~\ref{fig:prevalence}). For the United
+States we take $\pi$ as the area of all \numPiUsFacilities{} arrays in the USPVDB snapshot divided by the land area
+of the contiguous states, \numPiUsPct{}\%.
+
+At the score threshold that gives 95\% precision on the balanced test data, AlphaEarth's precision falls to
+\numMFourPrecAeOnePct{}\% when 1\% of land is solar (range \numMFourPrecAeOnePctLo{}--\numMFourPrecAeOnePctHi{}\%
+from an exact Poisson interval on the false-positive count, which ignores the clustering of negatives around farms and so is too narrow), \numMFourPrecAeTenthPct{}\% at 0.1\%, and
+\numMFourPrecAeUs{}\% at the US share (range \numMFourPrecAeUsLo{}--\numMFourPrecAeUsHi{}\%): about one flagged point
+in \numMFourOneInAeUs{} is solar. Sentinel-2 is the same within this uncertainty (\numMFourPrecSTwoOnePct{}\%,
+\numMFourPrecSTwoTenthPct{}\% and \numMFourPrecSTwoUs{}\%). These values rest on only \numMFourFpAe{} and
+\numMFourFpSTwo{} false positives among \numMFourNNegTest{} test negatives. Where many points are flagged the
+estimates are stable: at recall 0.5 and the US share, AlphaEarth's precision is \numMFourPrecHalfAeUs{}\% against
+\numMFourPrecHalfSTwoUs{}\% for Sentinel-2, about \numMFourPrecHalfRatio{} times higher. AlphaEarth's advantage is
+in the bulk of the ranking, not at the extreme top (at the 95\%-precision thresholds Sentinel-2 in fact recovers
+more solar points, \numMFourRecallSTwo{}\% against \numMFourRecallAe{}\%).
+
+Two cautions. First, our negatives were drawn 2--20\,km from existing farms, not from all US land, so these are
+precisions on land like our negatives at the US share of solar land; the share of land that becomes a farm within
+two years is smaller still, which would lower precision further. Second, the 95\%-precision threshold was chosen on
+the same pooled scores. At $\pi \le 0.01$, ``recall at 95\% precision'' is reached only by top-ranked points with
+no false positive in our sample, so it measures the size of the negative sample rather than the model, and we do
+not interpret it; it is given, with false-positive counts and a rule-of-three bound, in the results file, as is
+the area under the precision-recall curve, which has the same problem. A positive-unlabelled correction~\cite{elkan2008learning} is not valid here: its constant
+$c = \numMFourPuC{}$ would imply about \numMFourPuHidden{} hidden solar points, half of our \numMFourNNegTest{}
+negatives. Applied per fold it lowers AlphaEarth's recall at 95\% precision to \numMFourPuRecallAe{}\%, but only
+through fold-to-fold differences in $c$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig_m4_prevalence.pdf}
+\caption{Precision against the share of land that is solar, from pooled out-of-fold scores. Solid: the threshold
+giving 95\% precision on the balanced test data (bands: exact Poisson interval on its false-positive count;
+the Sentinel-2 line hides the AlphaEarth line). Dashed: the threshold that recovers half of the solar points.
+Dotted: share of contiguous-US land under arrays.}
+\label{fig:prevalence}
+\end{figure}

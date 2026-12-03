@@ -144,7 +144,44 @@ def fig_supply(res="results/followup", out="docs/fig"):
     _save(fig, out, "fig5_airport_supply")
 
 
+def fig_prevalence(res="results/paper", out="paper/fig"):
+    """M4: precision a user would see as the share of solar land falls (one-column paper figure).
+    Curves use the pre-registered formula precision(pi) = TPR*pi / (TPR*pi + FPR*(1-pi)) at two fixed operating
+    points taken from the pooled out-of-fold scores; values at the reported pi are checked against m4_prevalence.json."""
+    import numpy as np
+    from .prevalence import rates, precision_at
+    m4 = json.load(open(os.path.join(res, "m4_prevalence.json")))
+    o = pd.read_csv(os.path.join(res, "m4_oof_scores.csv")); y = o.label.values; n_neg = int((y == 0).sum())
+    pi_us = m4["prevalence_us"]["pi_us"]
+    pis = np.logspace(-4, np.log10(0.5), 200)
+    fig, ax = plt.subplots(figsize=(3.45, 2.75))
+    for feat, col, lab in (("alphaearth", BLUE, "AlphaEarth"), ("sentinel2", ORANGE, "Sentinel-2")):
+        f = m4["features"][feat]; tpr, fpr, thr = rates(y, o[f"oof_{feat}"].values)
+        i = np.where(thr >= f["threshold_95_balanced"])[0][-1]          # same rule as prevalence.metrics_at_prevalence
+        j = int(np.argmax(tpr >= 0.5))
+        fp = int(round(fpr[i] * n_neg)); lo, hi = f["by_prevalence"][0]["false_pos_poisson95"]
+        for row in f["by_prevalence"]:                                   # curve must reproduce the results file
+            assert abs(precision_at(tpr[i:i+1], fpr[i:i+1], row["pi"])[0] - row["precision_at_fixed_threshold"]) < 1e-12
+            assert abs(precision_at(tpr[j:j+1], fpr[j:j+1], row["pi"])[0] - row["precision_at_recall_0.5"]) < 1e-12
+            assert row["false_pos_at_fixed_threshold"] == fp
+        band = [precision_at(np.full_like(pis, tpr[i]), np.full_like(pis, b / n_neg), pis) for b in (hi, lo)]
+        ax.fill_between(pis, band[0], band[1], color=col, alpha=.15, lw=0)
+        ax.plot(pis, precision_at(np.full_like(pis, tpr[i]), np.full_like(pis, fpr[i]), pis), color=col, lw=1.8,
+                label=f"{lab}, 95%-precision threshold")
+        ax.plot(pis, precision_at(np.full_like(pis, tpr[j]), np.full_like(pis, fpr[j]), pis), color=col, lw=1.4,
+                ls=(0, (4, 2)), label=f"{lab}, recall 0.5")
+    ax.axvline(pi_us, color=GREY, lw=1, ls=":")
+    ax.text(pi_us * 1.15, 0.12, "US share\nof land", fontsize=7.5, color=GREY, va="bottom")
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(1e-4, 0.5); ax.set_ylim(1e-4, 1.3)
+    ax.set_xlabel("Share of land that is solar (log)", fontsize=8.5)
+    ax.set_ylabel("Precision: share of flagged\npoints that are solar (log)", fontsize=8.5)
+    ax.tick_params(labelsize=7.5); ax.grid(color="#e6eaef", lw=.6); ax.set_axisbelow(True)
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1, fontsize=6.4, loc="lower right", handlelength=2.2)
+    os.makedirs(out, exist_ok=True)
+    _save(fig, out, "fig_m4_prevalence")
+
+
 if __name__ == "__main__":
     os.makedirs("docs/fig", exist_ok=True)
-    fig_label_efficiency(); fig_site_over_time(); fig_airport(); fig_harder(); fig_supply()
+    fig_label_efficiency(); fig_site_over_time(); fig_airport(); fig_harder(); fig_supply(); fig_prevalence()
     print("figures written to docs/fig")
