@@ -175,3 +175,27 @@ additions, none changing a pre-registered quantity:
   only from fold-to-fold differences in c, not from the PU idea. c ~ 0.67 implies about half the negatives would
   be hidden farms, so the Elkan-Noto assumption does not hold here; reported as such, with the pooled-c value.
 - Out-of-fold scores are now saved with 10 significant digits (6 created ties).
+
+**D4 (3 Dec 2026, 17:50 UTC, M2; written BEFORE any M2 model has been fitted or scored).** Slope is cut from M2.
+Earth Engine has been unusable since 30 Nov (Colab asks for `ee.Authenticate()` and shows a Terms of Service
+dialog the daily task does not answer; checked again today at 17:45 UTC), and M2's target date is 5 Dec. As
+planned in the 1-2 Dec log entries, M2 is run now without slope:
+- *Rule score*: 1 if open (WorldCover 20, 30, 40, 60) AND within 2 km of a kept line, else 0; also the 0-2 count
+  of rules met. AP and ROC AUC of each score are computed per test fold (ties handled by scikit-learn).
+- *Rule logistic*: log(1 + line km) plus one-hot WorldCover indicators (one column per class present among the
+  20,648 points, fixed from the whole point set before fitting; no labels used), same pipeline as the main study.
+- *Rules + AlphaEarth*: the 64 embedding values plus the rule-logistic inputs.
+- No points are dropped (slope was the only feature that could be missing), so the pool is the main study's
+  20,648 usable rows at offset -2 and `train.draw_training_rows` with the main study's seeds
+  (100000 k + 10 n + seed) draws the main study's training rows. Check: AlphaEarth AP per fold and size must
+  reproduce `results/label_efficiency_runs.csv` within the D1 tolerance (0.001) before any comparison is read.
+- Primary comparison, secondary comparisons and pass marks are unchanged.
+- Opening-year split (pre-registered "reported separately", made exact now): within each test fold, AP with the
+  positives of farms opening in 2019-2021 (or 2022-2024) against all negatives of that fold; models trained as
+  above, not retrained per group.
+- 230 kV sensitivity: the same models with log(1 + distance to lines of 230 kV or more); the 68 Hawaii points
+  at the 1,310 km cap are kept at the cap (flagged in `m2_line_distance.csv`).
+- Consequence stated now: without slope the rule baseline is weaker than the one GIS studies use, so an
+  AlphaEarth "beats" result is against flat-agnostic rules and the paper must say so. If Earth Engine works
+  before M6, the pre-registered slope version is run as written above and reported next to this one; this
+  no-slope version is not replaced.
