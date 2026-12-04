@@ -1,0 +1,41 @@
+key,identifier,registry,resolves,metadata_match,note
+kruitwagen2021global,10.1038/s41586-021-03957-7,crossref,yes,yes,
+brown2025alphaearth,10.48550/arXiv.2507.22291,datacite,yes,yes,arXiv; DataCite title and first author match
+fujita2023uspvdb,10.1038/s41597-023-02644-8,crossref,yes,yes,
+kapoor2023leakage,10.1016/j.patter.2023.100804,crossref,yes,yes,
+saito2015precision,10.1371/journal.pone.0118432,crossref,yes,yes,
+klemmer2025satclip,10.1609/aaai.v39i4.32457,crossref,yes,yes,
+algarni2017solar,10.1016/j.apenergy.2017.10.024,crossref,yes,yes,
+meyer2021predicting,10.1111/2041-210X.13650,crossref,yes,yes,
+anurag2017general,10.3390/en10081194,crossref,yes,yes,
+drusch2012sentinel,10.1016/j.rse.2011.11.026,crossref,yes,yes,
+michaud2024attainable,10.1088/2753-3751/ad4972,crossref,yes,yes,
+ploton2020spatial,10.1038/s41467-020-18321-y,crossref,yes,yes,
+wang2023ssl4eo,10.1109/MGRS.2023.3281651,crossref,yes,yes,Crossref title adds the suffix [Software and Data Sets]
+yu2018deepsolar,10.1016/j.joule.2018.11.021,crossref,yes,yes,
+stowell2020harmonised,10.1038/s41597-020-00739-0,crossref,yes,yes,
+hernandez2015efficient,10.1038/nclimate2556,crossref,yes,yes,
+hernandez2015solar,10.1073/pnas.1517656112,crossref,yes,yes,
+sukumaran2017fully,10.1016/j.jairtraman.2017.04.004,crossref,yes,yes,
+adler2023hydrogen,10.1016/j.paerosci.2023.100922,crossref,yes,yes,
+kennedy2010landtrendr,10.1016/j.rse.2010.07.008,crossref,yes,yes,
+verbesselt2010bfast,10.1016/j.rse.2009.08.014,crossref,yes,yes,
+zhu2014ccdc,10.1016/j.rse.2014.01.011,crossref,yes,yes,
+karasiak2022spatial,10.1007/s10994-021-05972-1,crossref,yes,yes,Crossref issued year 2021 (online first); bib keeps the 2022 volume year
+kattenborn2022spatially,10.1016/j.ophoto.2022.100018,crossref,yes,yes,
+zanaga2022worldcover,10.5281/zenodo.7254221,datacite,yes,yes,DataCite title ESA WorldCover 10 m 2021 v200
+roberts2017cross,10.1111/ecog.02881,crossref,yes,yes,DOI added 4 Dec from Crossref title search
+elkan2008learning,10.1145/1401890.1401920,crossref,yes,yes,DOI added 4 Dec from Crossref title search
+schenke2024lh2,10.1016/j.ecmx.2024.100797,crossref,yes,yes,DOI added 4 Dec; volume 24 and article 100797 match
+hoelzen2022h2,10.1016/j.ecmx.2022.100206,crossref,yes,yes,DOI added 4 Dec; volume 14 and article 100206 match
+gorelick2017gee,10.1016/j.rse.2017.06.031,crossref,yes,yes,DOI added 4 Dec; volume 202 pages 18-27 match
+ong2013landuse,10.2172/1086349,crossref,yes,yes,DOI added 4 Dec; OSTI ID matches the bib URL
+nrel2012technical,10.2172/1219777,crossref,yes,yes,DOI added 4 Dec; OSTI ID matches the bib URL
+szwarcman2024prithvi,10.48550/arXiv.2412.02732,doi.org handle,yes,not checked,arXiv DOI added 4 Dec; handle resolves to the arXiv abstract page
+marsocci2024pangaea,10.48550/arXiv.2412.04204,doi.org handle,yes,not checked,arXiv DOI added 4 Dec; handle resolves to the arXiv abstract page
+rehman2026global,10.48550/arXiv.2611.08831,doi.org handle,yes,not checked,arXiv DOI added 4 Dec; handle resolves to the arXiv abstract page
+jakubik2023foundation,10.48550/arXiv.2310.18660,doi.org handle,yes,not checked,arXiv DOI added 4 Dec; handle resolves to the arXiv abstract page
+robinson2025grw,10.48550/arXiv.2503.14860,doi.org handle,yes,not checked,arXiv DOI added 4 Dec; handle resolves to the arXiv abstract page
+faa2018solar,https://www.faa.gov/sites/faa.gov/files/airports/environmental/FAA-Airport-Solar-Guide-2018.pdf,url,yes,yes,PDF opened 4 Dec; title corrected (Technologies) and Version 1.1 April 2018 added
+cong2022satmae,https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract.html,url,checked 1 Dec,yes,no official NeurIPS DOI (Crossref lists only a Curran reprint DOI 10.52202/068431-0015; not used)
+hou2020solarnet,https://climatechange.ai/papers/iclr2020/6,url,checked 1 Dec,yes,workshop paper without DOI
