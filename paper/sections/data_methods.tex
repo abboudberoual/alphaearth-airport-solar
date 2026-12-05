@@ -1,4 +1,41 @@
 \section{Data and Methods}
-% Labels (USPVDB), sampling, features (AlphaEarth, Sentinel-2 seasonal composites, rule features),
-% state-fold cross-validation, decision rules (HYPOTHESIS.md, FOLLOWUP.md, FOLLOWUP2.md).
-[To be written. Sample: \numNPos{} solar and \numNNeg{} non-solar points.]
+% Sources: HYPOTHESIS.md (main test), FOLLOWUP.md (follow-ups A-D), FOLLOWUP2.md (M2-M5, deviations D1-D6),
+% src/aes/config.py and src/aes/train.py. Every number is a macro from paper_numbers.py.
+
+\textbf{Pre-registration.} The question, design and decision rule were committed to the repository before any
+classifier was trained, and each later plan was committed before it ran. Analyses added after results were seen
+are labelled exploratory, and every change is kept as a dated deviation next to its plan, never edited into it.
+
+\textbf{Labels and sampling.} Solar farms come from the US Large-Scale Solar Photovoltaic Database
+(USPVDB)~\cite{fujita2023uspvdb}, saved on \numSnapshotDate{}. We keep every facility that began operating in
+2019--2024 (\numNFarms{} farms) and draw three random pixels inside each array footprint (\numNPos{} solar
+points). Non-solar points are random land pixels 2--20\,km from each farm's centre, at least 500\,m from any farm in the
+database and not on permanent water: four candidates per farm, minus those on water or without a land-cover
+value, kept up to three (\numNNeg{} points). Both
+kinds of point are read from the same satellite year, set relative to the farm's opening year: \emph{two years
+before} opening in the main test, so that the land is, in principle, not yet built on, and one year before as a
+check. All \numNUsable{} points have both feature sets, so the two are compared on identical pixels.
+
+\textbf{Features.} AlphaEarth: the 64 values of the annual Satellite Embedding (V1)~\cite{brown2025alphaearth}
+at each point. Sentinel-2 baseline~\cite{drusch2012sentinel}: cloud-masked (scene classification) median
+surface reflectance of 10 bands in each quarter of the same year, plus a quarterly NDVI (44 values; a quarter with no
+clear view takes the mean of the point's other quarters), meant as a stronger baseline than one annual median. Rule features (M2): ESA WorldCover 2021 land
+cover~\cite{zanaga2022worldcover} and distance to the nearest transmission line (HIFLD); slope is missing
+because Earth Engine was unavailable when M2 ran (deviation D4). All imagery was read through Google Earth
+Engine~\cite{gorelick2017gee}.
+
+\textbf{Model and evaluation.} The primary model is a logistic regression on standardised inputs ($C=1$, no
+tuning); a 300-tree random forest is reported alongside. Cross-validation is spatial~\cite{roberts2017cross}:
+the \numNFoldUnits{} state units (49 states and DC) are split into five groups with similar farm counts, and
+each group is held out once, so a farm and its neighbours are never in both training and test (pairs across a
+state border are the exception). Within the four training groups we draw 10, 50, 100, 500 or 1{,}000 labels
+(half solar, at most one solar and one non-solar pixel per farm neighbourhood) with five seeds; every feature
+set gets exactly the same training pixels. The primary metric is average precision (AP) on the held-out states.
+
+\textbf{Decision rule.} For each held-out group we take AlphaEarth's AP with 100 labels minus Sentinel-2's AP
+with 1{,}000 labels (logistic regression, two years before opening), each averaged over seeds, and form a 95\% $t$-interval over the five groups. A mean
+difference $\ge 0$ supports the hypothesis; if the interval includes zero we say AlphaEarth \emph{matches}
+rather than \emph{beats} the baseline. M2 uses the same per-group differences and intervals but
+compares AlphaEarth and the rule model both at 1{,}000 labels, with three outcomes: \emph{beats} (interval above
+zero), \emph{matches} (interval includes zero) or \emph{loses} (interval below zero). Test sets are about half solar, far above the real share of solar land, so M4 restates precision at
+realistic shares (Section~\ref{sec:results}).

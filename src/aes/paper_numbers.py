@@ -39,6 +39,9 @@ def collect():
         # data
         "NFarms": _int(s2["n_farms"]), "NPos": _int(tm["n_pos"]), "NNeg": _int(tm["n_neg"]),
         "SnapshotDate": s2["snapshot_date"],
+        # fold units: whole states (DC counted with the states as its own unit), from the frozen fold map
+        "NFoldUnits": _int(len(_j("train_meta.json")["folds"])),
+        "NUsable": _int(tm["usable"]),
         # main test, two years before opening (HYPOTHESIS.md)
         "ApAeHundred": _f(h["ae_mean"]), "ApSTwoThousand": _f(h["s2_mean"]),
         "HypDiff": _f(h["diff_mean"]), "HypCiLow": _f(h["diff_ci95"][0]), "HypCiHigh": _f(h["diff_ci95"][1]),
