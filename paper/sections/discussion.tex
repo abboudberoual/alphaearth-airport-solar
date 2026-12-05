@@ -1,3 +1,31 @@
 \section{Discussion and Limitations}
 % Balanced test sets vs real prevalence; construction leak; data years; grid, zoning and cost not observed.
-[To be written.]
+\textbf{Seeing construction early.} A model asked where farms \emph{will} be built may partly see that they are
+already being built. Two checks that need no new imagery point that way (both added after the main results, so
+exploratory). Moving the embedding year from two years to one year before opening raises average precision at
+1{,}000 labels by \numGainAeThousandOneYr{} for AlphaEarth (to \numApAeThousandOneYr{}) and by
+\numGainSTwoThousandOneYr{} for Sentinel-2 (to \numApSTwoThousandOneYr{}). Between those two years, embeddings at
+farm points change more than at nearby non-solar land: median cosine similarity \numDriftSolarMedian{} against
+\numDriftControlMedian{}, and a quarter of farm points fall below \numDriftSolarQOne{} (nearby land:
+\numDriftControlQOne{}). Both are consistent with land cleared or prepared before opening. Other explanations
+remain: farms sit on different land cover from the negatives (more cropland, where rotation changes the embedding
+from year to year), and we have no earlier-year baseline showing whether farm points always change more. The
+one-year gain appears for both feature sets (larger for Sentinel-2), so any such leak would come from how the task
+is set up, not from AlphaEarth alone. The rule baseline has a related data-year problem: the 2021 land-cover map
+postdates farms that opened in 2019--2021 (M2). Neither
+check tells us how much clearing remains two years before opening, the year of our main test; that is what the
+clearing-date analysis (M3) measures. [M3 result, or this paragraph as a stated limitation if M3 cannot run;
+decided 5 Dec.] Any study that predicts where something will be built from imagery taken shortly before it is built
+faces the same question, and dating the start of construction is a cheap check.
+
+\textbf{Real prevalence.} Our test sets are about half solar. At the US share of solar land, about one point in
+\numMFourOneInAeUs{} flagged at the strict threshold would be solar, with wide uncertainty (M4). The embeddings are useful for ranking land for a
+closer look, not as a map of future farms.
+
+\textbf{Data limits.} Negatives were drawn 2--20\,km from existing farms, so they resemble land developers already
+considered nearby, not all land. The rule baseline uses a 2021 land-cover map and transmission lines last edited
+in 2023, both after many farms opened, and it has no slope term, so it is weaker than a full GIS rule set.
+
+\textbf{What the model cannot see.} Grid capacity, interconnection queues, zoning, land price and owners'
+willingness to lease decide where farms go, and none is in the imagery. The model learns where developers built in
+the past, including their constraints and habits; it does not say where farms \emph{should} be built.

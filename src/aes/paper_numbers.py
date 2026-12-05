@@ -61,7 +61,34 @@ def collect():
     }
     n.update(m4())
     n.update(m2())
+    n.update(leak_context())
     return n
+
+
+def leak_context():
+    """Evidence on the construction time leak that needs no Earth Engine (for the discussion, pending M3).
+    One-year-before runs: label_efficiency_summary.csv at offset -1 (the formal test there is exploratory,
+    HYPOTHESIS.md deviation 1). Embedding drift: drift.json from train.drift (exploratory, same deviation)."""
+    summ = pd.read_csv(os.path.join(RES, "label_efficiency_summary.csv"))
+    def ap(feat, n, off):
+        r = summ[(summ.offset == off) & (summ.features == feat) & (summ.model == "logreg") & (summ.n_labels == n)]
+        assert len(r) == 1, (feat, n, off)
+        return float(r.ap_mean.iloc[0])
+    dr = {(d["pair"], d["group"]): d for d in _j("drift.json")}
+    sol, ctl = dr[("Y-2 vs Y-1", "solar")], dr[("Y-2 vs Y-1", "control")]
+    out = {}
+    for feat, tag in (("alphaearth", "Ae"), ("sentinel2", "STwo")):
+        for nl, ntag in ((100, "Hundred"), (1000, "Thousand")):
+            a2, a1 = ap(feat, nl, -2), ap(feat, nl, -1)
+            out[f"Ap{tag}{ntag}OneYr"] = _f(a1)
+            out[f"Gain{tag}{ntag}OneYr"] = _f(a1 - a2)
+    out["DriftSolarMedian"] = _f(sol["median"], 2)
+    out["DriftControlMedian"] = _f(ctl["median"], 2)
+    out["DriftSolarQOne"] = _f(sol["q25"], 2)
+    out["DriftControlQOne"] = _f(ctl["q25"], 2)
+    out["DriftSolarN"] = _int(sol["n"])
+    out["DriftControlN"] = _int(ctl["n"])
+    return out
 
 
 def m4():
