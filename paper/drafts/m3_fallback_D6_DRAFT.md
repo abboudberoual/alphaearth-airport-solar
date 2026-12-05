@@ -1,4 +1,4 @@
-# DRAFT: M3 fallback deviation (D6). NOT APPLIED.
+# DRAFT: M3 fallback deviation (D6). APPLIED to FOLLOWUP2.md on 5 Dec 2026 at 20:38 UTC (EE still blocked); kept for the record.
 
 Status: draft written 5 Dec 2026, 01:40 UTC (4 Dec evening run, Toronto). It is **not** part of `FOLLOWUP2.md`
 yet. The 5 Dec midday run copies it into `FOLLOWUP2.md` (fixing the time and the EE check line) **only if** Earth

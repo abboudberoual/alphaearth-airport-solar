@@ -211,3 +211,33 @@ none changing a pre-registered quantity or pass mark:
   ROC AUC per group (the pre-registration asked for ROC AUC for every model; it is now in the text), and the
   grassland share of negatives sampled around each opening-year group, as a control for regional mix.
 - The WorldCover class-80 (water) indicator marks positives only (21 points); kept as pre-registered.
+
+**D6 (5 Dec 2026, 20:38 UTC, M3; written BEFORE any M3 analysis).** M3 is reduced to a stated limitation.
+Earth Engine has been unusable since 30 Nov (Colab asks for `ee.Authenticate()` and shows a Terms of Service
+dialog the daily task does not answer; last checked 5 Dec at about 20:40 UTC: notebook "Untitled" reopened in the built-in browser, same `earthengine authenticate` error and Terms of Service dialog, left unanswered). The pre-registered clearing-date analysis
+needs Landsat time series for about 3,472 farms through Earth Engine, and M3's target date is 8 Dec, with M6
+(full draft) on 18 Dec and the IGARSS deadline on 11 Jan 2027. So:
+
+- The clearing-date analysis (Landsat NDVI/BSI clearing year, the three groups, the AP difference and its pass
+  mark, the 20-farm visual check) is **not run for this paper** and moves to the journal version. It is not
+  replaced by a different test with a new pass mark.
+- The paper reports, as **exploratory evidence, not a test of the M3 question**, only quantities that already
+  exist in `results/` and were computed before this deviation:
+  (a) average precision one year vs two years before opening for both feature sets
+      (`results/label_efficiency_summary.csv`, offsets -1 and -2; HYPOTHESIS.md deviation 1 marks the one-year
+      formal test as exploratory);
+  (b) year-to-year embedding change at farm vs nearby points (`results/drift.json`, Y-2 vs Y-1; also
+      exploratory per HYPOTHESIS.md deviation 1);
+  (c) the M2 opening-year split (`results/paper/m2_result.json`; pre-registered in FOLLOWUP2 M2 and D4).
+- Wording rule for the paper: these are called "consistent with" early clearing; the paper must not say the leak
+  is "confirmed", "refuted" or "measured", and must say that how much clearing remains two years before opening
+  (the main-test year) is unknown.
+- The title's "partly by seeing construction" becomes a question or is dropped at M6 unless M3 runs; decision
+  recorded in the M6 log entry.
+- If Earth Engine starts working before M6 (18 Dec), M3 runs exactly as pre-registered and is reported next to
+  this fallback; this deviation is then marked superseded, not deleted. Scheduling change (not an analysis change): M3 has priority over M5 for EE time.
+
+Known weakness stated now: (a) and (b) cannot separate clearing from other change in the year before opening
+(e.g. seasonal or crop rotation differences between years at farm points), and Sentinel-2 gains more than
+AlphaEarth from the one-year shift, so the evidence speaks to the task set-up, not to AlphaEarth specifically.
+Text copied unchanged from `paper/drafts/m3_fallback_D6_DRAFT.md` (drafted 5 Dec 01:40 UTC) except the two times.
