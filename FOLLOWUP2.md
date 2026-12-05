@@ -214,7 +214,7 @@ none changing a pre-registered quantity or pass mark:
 
 **D6 (5 Dec 2026, 20:38 UTC, M3; written BEFORE any M3 analysis).** M3 is reduced to a stated limitation.
 Earth Engine has been unusable since 30 Nov (Colab asks for `ee.Authenticate()` and shows a Terms of Service
-dialog the daily task does not answer; last checked 5 Dec at about 20:40 UTC: notebook "Untitled" reopened in the built-in browser, same `earthengine authenticate` error and Terms of Service dialog, left unanswered). The pre-registered clearing-date analysis
+dialog the daily task does not answer; last checked 5 Dec at about 20:37 UTC: notebook "Untitled" reopened in the built-in browser, same `earthengine authenticate` error and Terms of Service dialog, left unanswered). The pre-registered clearing-date analysis
 needs Landsat time series for about 3,472 farms through Earth Engine, and M3's target date is 8 Dec, with M6
 (full draft) on 18 Dec and the IGARSS deadline on 11 Jan 2027. So:
 
