@@ -39,3 +39,4 @@ karasiak2022spatial,leakage/validation,comparison of CV strategies,Sentinel-2; f
 kattenborn2022spatially,leakage/validation,random vs spatially blocked hold-out for CNNs,UAV imagery; tree species,random hold-out overestimates performance by up to 28%,quantifies inflation from autocorrelation
 gorelick2017gee,foundation models,cloud geospatial computing platform (title and venue only),not recorded,not recorded,platform used for all embedding and EE work
 zanaga2022worldcover,rule-based siting,global 10 m land-cover map (dataset),Sentinel-1/2; year 2021,not recorded,"source of the ""open land"" rule (M2)"
+geoplatform2023lines,data (grid),HIFLD-schema transmission-line layer (user copy on GeoPlatform),"52,244 US lines >=100 kV; validation dates 2014-2021",dataset; no finding,M2 line-distance rule and FOLLOWUP D grid-ready land; lacks sub-100 kV and unknown-voltage lines

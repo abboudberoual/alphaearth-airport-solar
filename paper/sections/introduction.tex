@@ -1,5 +1,35 @@
 \section{Introduction}
-% M6. Motivation: on-site solar for airport hydrogen; siting screens; foundation-model embeddings.
-% Contributions: (1) pre-registered label-efficiency test; (2) time-leak measurement (M3);
-% (3) comparison with rule-based siting (M2); (4) open airport supply estimate (M5).
-[To be written.]
+% First draft 2026-12-06 (evening run of 5 Dec). No new numbers: every number is a macro from paper_numbers.py.
+% Wording follows FOLLOWUP2 D6: the construction leak is "consistent with", never "confirmed" or "measured".
+% Revisit at M6: title decision (D6), M5 sentence, length.
+
+Airports are studied as hubs for hydrogen-powered aviation~\cite{hoelzen2022h2,adler2023hydrogen}, and
+producing it on site from solar power needs open land close to the grid. Finding such land is usually done with
+rule-based siting: GIS layers such as terrain, protected areas, roads and infrastructure, combined into a
+weighted suitability index~\cite{algarni2017solar,michaud2024attainable}. Satellite foundation models offer another route. AlphaEarth
+provides a 64-value annual embedding for each 10\,m pixel of land~\cite{brown2025alphaearth}, and a simple
+classifier on such embeddings may be able to learn from where solar farms were actually built, with few labels.
+
+We test this under a plan committed before any model was trained. Using \numNFarms{} US farms that opened in
+2019--2024~\cite{fujita2023uspvdb}, we read embeddings from two years before each farm opened and ask whether a
+linear model on AlphaEarth with 100 labels matches or beats one on Sentinel-2 features with 1{,}000, on held-out
+states. It matches: average precision \numApAeHundred{} against \numApSTwoThousand{} (difference \numHypDiff{},
+95\% interval \numHypCiLow{} to \numHypCiHigh{}).
+
+Two problems can make such scores look better than they are, and we report both. The first is time. A model asked
+where farms \emph{will} be built may partly see that they are already being built: land is often cleared or
+prepared before a farm opens. Moving the embedding year from two years to one year before opening raises average
+precision for both feature sets (at one year, AlphaEarth with 100 labels falls behind Sentinel-2 with 1{,}000;
+exploratory), which is consistent with this, but our dated test of clearing could not run, so
+we do not know how much remains two years before opening (Section~\ref{sec:results}). The same kind of problem
+affects the rule baseline, whose land-cover map postdates many of the farms. The second is prevalence. Our test
+sets are about half solar, while arrays cover \numPiUsPct{}\% of contiguous-US land; at that share, about one
+point in \numMFourOneInAeUs{} flagged at the strict threshold would be solar.
+
+Our contributions are: (1) a pre-registered label-efficiency comparison of AlphaEarth and Sentinel-2 for siting
+solar farms, scored on held-out states; (2) a comparison with simple siting rules (open land and distance to a line, no slope) on the same folds,
+where most of the rules' strength is consistent with a land-cover map made after construction; (3) evidence consistent with
+construction leaking into ``before'' imagery, and a proposed check (dating the start of clearing) that any ``predict where X gets
+built'' study can run, which we could not run here; (4) precision restated at the real share of solar land; and (5) a screening-level, upper-bound estimate of open land within 2\,km of a
+transmission line of 100\,kV or more around 20 US airports busy with general-aviation traffic. Code,
+pre-registered plans and the result files behind every number in this paper are public.

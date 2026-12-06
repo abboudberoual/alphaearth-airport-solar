@@ -1,0 +1,73 @@
+{
+ "purpose": "Provenance check of the transmission-line layer used in M2 (results/paper/m2_line_distance*.json) and FOLLOWUP.md D, before citing it in the paper.",
+ "checked_utc": "2026-12-06T17:02Z",
+ "checked_how": "ArcGIS REST queries run as JavaScript fetch() in the built-in browser on Aboud's computer (the sandbox cannot reach ArcGIS). Values copied from the JSON responses; queries listed below so they can be re-run.",
+ "layer_used": {
+  "item_id": "8ac33965336e498cbe35cd238b3f1ee6",
+  "item_page": "https://www.arcgis.com/home/item.html?id=8ac33965336e498cbe35cd238b3f1ee6",
+  "service": "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0",
+  "portal": "GeoPlatform ArcGIS Online (org Hp6G80Pky0om7QvQ, urlKey geoplatform)",
+  "owner": "individual user account (cherndon0), not an official HIFLD/DHS account",
+  "item_title": "Electric_Power_Transmission_Lines",
+  "item_snippet": "Electric Power Transmission lines in the U.S. greater than or equal to 100 volts",
+  "item_description": "none ('An in-depth description of the item is not available'); no source acknowledged; tags: Solar",
+  "created_utc": "2023-09-05T16:15:29Z",
+  "last_edit_utc": "2023-09-05T16:15:47Z",
+  "schema": "HIFLD transmission-line attribute schema (ID, TYPE, STATUS, NAICS_CODE, SOURCE, SOURCEDATE, VAL_METHOD, VAL_DATE, OWNER, VOLTAGE, VOLT_CLASS, INFERRED, SUB_1, SUB_2)",
+  "n_features": 52244,
+  "voltage_min_kV": 100,
+  "n_voltage_below_100": 0,
+  "volt_class_counts": {
+   "100-161": 41747,
+   "220-287": 7106,
+   "345": 2540,
+   "500": 795,
+   "735 AND ABOVE": 46,
+   "DC": 10
+  },
+  "val_date_range": [
+   "2014-05-12",
+   "2021-06-01"
+  ],
+  "sourcedate_max": "2021-06-01"
+ },
+ "reference_layer": {
+  "item_id": "d4090758322c4d32a4cd002ffaa0aa12",
+  "title": "U.S. Electric Power Transmission Lines (Archive)",
+  "owner": "Federal_User_Community",
+  "access_information": "U.S. Government",
+  "service": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0",
+  "description_excerpt": "archived, no longer updated; Last Data Update: 09/30/2024",
+  "n_features": 94619,
+  "volt_class_counts": {
+   "100-161": 44665,
+   "220-287": 7305,
+   "345": 2602,
+   "500": 815,
+   "735 AND ABOVE": 46,
+   "DC": 14,
+   "NOT AVAILABLE": 8822,
+   "UNDER 100": 30348,
+   "SUB 100": 1,
+   "Unknown": 1
+  }
+ },
+ "conclusions": [
+  "The layer is a HIFLD-schema copy restricted to lines of 100 kV or more (the snippet's 'volts' means kV: minimum VOLTAGE is 100). Lines under 100 kV and lines of unknown voltage are absent. The archived federal layer has 30,348 'UNDER 100' and 8,822 'NOT AVAILABLE' lines that ours lacks.",
+  "Its newest validation and source date is 2021-06-01; 2023-09-05 is the upload date, not the data date. The paper's 'last edited in 2023' wording is therefore wrong as a data date.",
+  "Provenance is an unattributed user upload on the federal GeoPlatform portal, so the paper should describe it as a HIFLD-derived copy and cite the item, not call it the official HIFLD release.",
+  "Consequences for M2 (description only, no number changes): 'near a line' means within 2 km of a line of 100 kV or more; distances are upper bounds relative to the full network, and the concern that small lines may be a farm's own connection applies less than stated (sub-100 kV lines are already absent). The same layer defines 'grid-ready land' in FOLLOWUP.md D and on the results page.",
+  "voltage_rule note in m2_line_distance_meta.json ('Count of null/negative VOLTAGE ... 0') is consistent with this: the layer has no unknown-voltage lines."
+ ],
+ "queries": [
+  "https://www.arcgis.com/sharing/rest/content/items/8ac33965336e498cbe35cd238b3f1ee6?f=json",
+  "https://www.arcgis.com/sharing/rest/portals/Hp6G80Pky0om7QvQ?f=json",
+  "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0?f=json",
+  "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=VOLT_CLASS&outStatistics=[{statisticType:count,onStatisticField:OBJECTID,outStatisticFieldName:n}]&f=json",
+  "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0/query?where=1%3D1&outStatistics=[min/max VAL_DATE, max SOURCEDATE, min VOLTAGE, count OBJECTID]&f=json",
+  "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0/query?where=VOLTAGE%3C100&returnCountOnly=true&f=json",
+  "https://www.arcgis.com/sharing/rest/content/items/d4090758322c4d32a4cd002ffaa0aa12?f=json",
+  "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+  "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=VOLT_CLASS&outStatistics=[count OBJECTID]&f=json"
+ ]
+}

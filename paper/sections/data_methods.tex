@@ -20,7 +20,8 @@ check. All \numNUsable{} points have both feature sets, so the two are compared 
 at each point. Sentinel-2 baseline~\cite{drusch2012sentinel}: cloud-masked (scene classification) median
 surface reflectance of 10 bands in each quarter of the same year, plus a quarterly NDVI (44 values; a quarter with no
 clear view takes the mean of the point's other quarters), meant as a stronger baseline than one annual median. Rule features (M2): ESA WorldCover 2021 land
-cover~\cite{zanaga2022worldcover} and distance to the nearest transmission line (HIFLD); slope is missing
+cover~\cite{zanaga2022worldcover} and distance to the nearest transmission line of 100\,kV or more, from a user-uploaded copy of a HIFLD-format line map on
+GeoPlatform~\cite{geoplatform2023lines} (no lines under 100\,kV or of unknown voltage; newest validation date mid-2021); slope is missing
 because Earth Engine was unavailable when M2 ran (deviation D4). All imagery was read through Google Earth
 Engine~\cite{gorelick2017gee}.
 

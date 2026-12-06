@@ -23,8 +23,9 @@ faces the same question, and dating the start of construction is a cheap check.
 closer look, not as a map of future farms.
 
 \textbf{Data limits.} Negatives were drawn 2--20\,km from existing farms, so they resemble land developers already
-considered nearby, not all land. The rule baseline uses a 2021 land-cover map and transmission lines last edited
-in 2023, both after many farms opened, and it has no slope term, so it is weaker than a full GIS rule set.
+considered nearby, not all land. The rule baseline uses a 2021 land-cover map and a line map whose validation dates run from 2014 to
+mid-2021 and which lacks lines under 100\,kV (so connections of farms opened by 2021 may appear in it, later ones
+not), and it has no slope term, so it is weaker than a full GIS rule set.
 
 \textbf{What the model cannot see.} Grid capacity, interconnection queues, zoning, land price and owners'
 willingness to lease decide where farms go, and none is in the imagery. The model learns where developers built in

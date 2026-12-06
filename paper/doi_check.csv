@@ -39,3 +39,4 @@ robinson2025grw,10.48550/arXiv.2503.14860,doi.org handle,yes,not checked,arXiv D
 faa2018solar,https://www.faa.gov/sites/faa.gov/files/airports/environmental/FAA-Airport-Solar-Guide-2018.pdf,url,yes,yes,PDF opened 4 Dec; title corrected (Technologies) and Version 1.1 April 2018 added
 cong2022satmae,https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract.html,url,checked 1 Dec,yes,no official NeurIPS DOI (Crossref lists only a Curran reprint DOI 10.52202/068431-0015; not used)
 hou2020solarnet,https://climatechange.ai/papers/iclr2020/6,url,checked 1 Dec,yes,workshop paper without DOI
+geoplatform2023lines,https://www.arcgis.com/home/item.html?id=8ac33965336e498cbe35cd238b3f1ee6,arcgis,yes,yes,"no DOI; item page and REST JSON loaded 2026-12-06 in the desktop browser; user upload of a HIFLD-schema layer, lines >=100 kV, VAL_DATE <= 2021-06-01"
