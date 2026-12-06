@@ -65,6 +65,7 @@ def collect():
     n.update(m4())
     n.update(m2())
     n.update(leak_context())
+    n.update(airports())
     return n
 
 
@@ -161,6 +162,47 @@ def m2():
     out["MTwoGrassPctNeg"] = _f(100 * j["worldcover_share_of_negatives"].get("30", 0), 0)
     out["MTwoReproMax"] = _f(j["reproduction"]["max_abs_diff_fold_mean"], 5)
     return out
+
+
+def airports():
+    """Airport land and hydrogen (FOLLOWUP.md C and D, 20 airports), from results/followup/. Descriptive sums and
+    ranges of existing files only; the same quantities as the results page (build_page.py)."""
+    sup = pd.read_csv(os.path.join(RES, "followup", "airport_supply.csv"))
+    gr = pd.read_csv(os.path.join(RES, "followup", "grid_areas.csv"))
+    sg = sup.merge(gr, on="faa_id", validate="one_to_one")
+    assert len(sg) == len(sup) == len(gr)
+    c = _j("followup", "supply_constants.json")
+    g2h2 = sg.grid2_km2 * sg.h2_t_per_day_per_km2          # hydrogen upper bound on land within 2 km of a line
+    # status-rule deviation (FOLLOWUP.md deviation 6): lines with no recorded status were kept after running
+    lines = json.load(open(os.path.join(RES, "followup", "transmission_lines_hifld_geoplatform.geojson")))["features"]
+    status = pd.Series([f["properties"].get("STATUS") for f in lines])
+    assert set(status) <= {"IN SERVICE", "NOT AVAILABLE"}       # so "not out of service" kept every line
+    co = sg[sg.faa_id.isin(["APA", "ASE"])]                       # Centennial, Aspen: no grid under the pre-set rule
+    assert len(co) == 2
+    return {
+        "AirN": _int(len(sg)),
+        "AirNLines": _int(len(status)), "AirNLinesNoStatus": _int((status == "NOT AVAILABLE").sum()),
+        "AirGridStatusDependent": _f(co.grid2_km2.sum(), 0),
+        "AirLandTotal": _f(sg.available_km2.sum(), 0),
+        "AirLandMin": _f(sg.available_km2.min(), 1), "AirLandMax": _f(sg.available_km2.max(), 1),
+        "AirSolarlikeTotal": _f(sg.available_solarlike_km2.sum(), 0),
+        "AirGridOneTotal": _f(sg.grid1_km2.sum(), 0), "AirGridTotal": _f(sg.grid2_km2.sum(), 0),
+        "AirGridFiveTotal": _f(sg.grid5_km2.sum(), 0),
+        "AirGridSharePct": _f(100 * sg.grid2_km2.sum() / sg.available_km2.sum(), 0),
+        "AirGridPoorN": _int((sg.grid2_km2 < 0.5).sum()),
+        "AirHTwoPerKmLo": _f(sg.h2_t_per_day_per_km2.min(), 1), "AirHTwoPerKmHi": _f(sg.h2_t_per_day_per_km2.max(), 1),
+        "AirHTwoMin": _f(sg.available_h2_t_per_day.min(), 0), "AirHTwoMax": _f(sg.available_h2_t_per_day.max(), 0),
+        "AirGridHTwoMin": _f(g2h2.min(), 1), "AirGridHTwoMax": _f(g2h2.max(), 0),
+        "AirGridHTwoMedian": _f(g2h2.median(), 0),
+        "AirSolarCoLo": _f(sg.solar_h2_kgco2_per_kg_low.iloc[0], 2),
+        "AirSolarCoHi": _f(sg.solar_h2_kgco2_per_kg_high.iloc[0], 2),
+        "AirGridCoLo": _f(sg.grid_h2_kgco2_per_kg.min(), 1), "AirGridCoHi": _f(sg.grid_h2_kgco2_per_kg.max(), 1),
+        "AirDensity": _f(c["packing_density"]["median_mw_per_km2"], 0),
+        "AirKwhPerKg": _f(c["kwh_per_kg"], 0), "AirKwhPerKgTarget": _f(c["kwh_per_kg_2026"], 0),
+        "AirTargetGainPct": _f(100 * (c["kwh_per_kg"] / c["kwh_per_kg_2026"] - 1), 0),
+        "AirLcaLo": _f(c["solar_lca_g_per_kwh"][0], 0), "AirLcaHi": _f(c["solar_lca_g_per_kwh"][1], 0),
+        "AirNoRunwayMaskN": _int((sg.runways_masked == 0).sum()),
+    }
 
 
 def write(out=OUT):

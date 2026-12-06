@@ -40,3 +40,7 @@ faa2018solar,https://www.faa.gov/sites/faa.gov/files/airports/environmental/FAA-
 cong2022satmae,https://proceedings.neurips.cc/paper_files/paper/2022/hash/01c561df365429f33fcd7a7faa44c985-Abstract.html,url,checked 1 Dec,yes,no official NeurIPS DOI (Crossref lists only a Curran reprint DOI 10.52202/068431-0015; not used)
 hou2020solarnet,https://climatechange.ai/papers/iclr2020/6,url,checked 1 Dec,yes,workshop paper without DOI
 geoplatform2023lines,https://www.arcgis.com/home/item.html?id=8ac33965336e498cbe35cd238b3f1ee6,arcgis,yes,yes,"no DOI; item page and REST JSON loaded 2026-12-06 in the desktop browser; user upload of a HIFLD-schema layer, lines >=100 kV, VAL_DATE <= 2021-06-01"
+nlr2026pvwatts,https://developer.nlr.gov/docs/solar/pvwatts/v8/,url,yes,yes,"no DOI; API documentation page, checked 2026-12-06"
+doe2026pemtargets,https://www.energy.gov/eere/fuelcells/technical-targets-proton-exchange-membrane-electrolysis,url,yes,yes,"no DOI; 55 kWh/kg 2022 status, 51 kWh/kg 2026 target confirmed 2026-12-06"
+eia2025aeo,https://www.eia.gov/outlooks/archive/aeo25/,url,yes,yes,"no DOI; archive page loaded in desktop browser 2026-12-06 (WebFetch refused by robots.txt)"
+nrel2024pvlca,https://www.osti.gov/biblio/2331420,url,yes,yes,"no DOI on record; report NREL/TP-7A40-87372; 10-36 g CO2e/kWh confirmed 2026-12-06; authors not listed on record"

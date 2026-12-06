@@ -1,3 +1,38 @@
 \section{Airport Land and Hydrogen Potential}
-% FOLLOWUP.md C/D for 20 airports; M5 stratified sample and sensitivity.
-[Pending M5.]
+% FOLLOWUP.md C/D for 20 airports (rules set before running; deviations 3-7 listed there). M5 (more airports,
+% sensitivity) needs Earth Engine and is not in this draft.
+To connect the study to the airport question, we estimated what open land near \numAirN{} US airports busy with
+general-aviation traffic could supply, using rules set before running; the embedding model enters only through the
+share of that land it scores as solar-like. Within 5\,km of each airport, usable land is WorldCover open
+land~\cite{zanaga2022worldcover} with slope of 5\textdegree{} or less, minus existing USPVDB farms and a 500\,m band
+around runways. Grid-ready land is usable land within 2\,km of a transmission line of 100\,kV or
+more~\cite{geoplatform2023lines}. The pre-set rule kept only lines recorded as in service; after running, we found
+that \numAirNLinesNoStatus{} of the \numAirNLines{} nearby lines had no recorded status, including every line near
+Centennial and Aspen, which the pre-set rule left with no grid, so we kept all lines not recorded as out of service
+(in this file, all of them); at least \numAirGridStatusDependent{}\,km\textsuperscript{2} of the grid-ready total (Centennial
+and Aspen alone) depends on this change. Capacity covers all of that land at the median packing density of the
+\numNFarms{} USPVDB farms (\numAirDensity{}\,MW\,DC per km\textsuperscript{2} of array footprint), yearly output
+comes from PVWatts version~8 at each airport (single-axis tracking, 14\% losses)~\cite{nlr2026pvwatts}, and hydrogen
+uses \numAirKwhPerKg{}\,kWh per kg, the 2022 status of PEM electrolyser systems~\cite{doe2026pemtargets}.
+
+Each airport has \numAirLandMin{}--\numAirLandMax{}\,km\textsuperscript{2} of usable land
+(\numAirLandTotal{}\,km\textsuperscript{2} in total), of which \numAirGridTotal{}\,km\textsuperscript{2}
+(\numAirGridSharePct{}\%) is grid-ready (\numAirGridOneTotal{} within 1\,km of a line, \numAirGridFiveTotal{}
+within 5\,km); \numAirGridPoorN{} airports, Westchester County and Van Nuys, have under 0.5\,km\textsuperscript{2}.
+On 2025 embeddings, the final model gives \numAirSolarlikeTotal{}\,km\textsuperscript{2} of the usable land a score
+of 0.5 or higher (looks like existing solar farms); this figure is descriptive and not used in the bounds below.
+Averaged over the year, each km\textsuperscript{2} of solar would make \numAirHTwoPerKmLo{}--\numAirHTwoPerKmHi{}\,t
+of hydrogen a day (with an electrolyser large enough to use all the output), so solar on all grid-ready land would
+give at most \numAirGridHTwoMin{}--\numAirGridHTwoMax{}\,t a day per airport (median \numAirGridHTwoMedian{}); the
+DOE 2026 target of \numAirKwhPerKgTarget{}\,kWh per kg would raise this by \numAirTargetGainPct{}\%. Counting
+electricity only, solar hydrogen would carry \numAirSolarCoLo{}--\numAirSolarCoHi{}\,kg CO\textsubscript{2}e per kg
+(\numAirLcaLo{}--\numAirLcaHi{}\,g per kWh over the life cycle~\cite{nrel2024pvlca}), against
+\numAirGridCoLo{}--\numAirGridCoHi{}\,kg CO\textsubscript{2} from the grid, using the 2025 values projected for each
+airport's electricity region in the EIA reference case~\cite{eia2025aeo}; this favours the grid, whose figure
+counts only CO\textsubscript{2} from power plants in the region.
+
+These are screening-level upper bounds. They ignore whether the lines can take new power, space between arrays,
+ownership, zoning, cost and airport safety review~\cite{faa2018solar}; the line map lacks lines under 100\,kV and
+is validated only to mid-2021; runways could not be masked at \numAirNoRunwayMaskN{} airport (Palm Beach), so its
+land is overstated; and the \numAirN{} airports are busy and mostly urban, not a sample of small airports. A
+stratified sample and a sensitivity analysis (M5) need Earth Engine and are not yet run.

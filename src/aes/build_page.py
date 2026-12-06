@@ -106,7 +106,7 @@ def numbers(res="results"):
         ratio_lo=f"{ratio_lo:.0f}", ratio_hi=f"{ratio_hi:.0f}",
         grid_total=f"{sg.grid2_km2.sum():.0f}", grid_share=f"{100 * sg.grid2_km2.sum() / sg.available_km2.sum():.0f}",
         g2h2_max=f"{sg.g2h2.max():.0f}", g2h2_top=", ".join(sg.sort_values("g2h2", ascending=False).name.head(2).str.replace(" Airport", "")),
-        grid_poor=", ".join(sg[sg.grid2_km2 < 0.5].name.str.replace(" Airport", "").str.replace(" County", "")),
+        grid_poor=" and ".join(sg[sg.grid2_km2 < 0.5].name.str.replace(" Airport", "").str.replace(" County", "")),
         dens=f"{J('followup/supply_constants.json')['packing_density']['median_mw_per_km2']:.0f}")
     return dict(**extra, scenes=J("followup/scene_farms.json"),
         n_farms=f"{rep['n_farms']:,}", n_px=f"{rep['n_pos'] + rep['n_neg']:,}",
@@ -221,14 +221,14 @@ def fragment(n, img):
 <section class="sec"><div class="wrap">
 <p class="kick">What the land could supply</p>
 <h2>Up to {n['g2h2_max']} tonnes of clean hydrogen a day per airport, on paper</h2>
-<p>I removed land that cannot be used (buildings, roads, water, forest, slopes over 5&deg;, existing solar farms and a 500 m band around runways), kept what lies within 2 km of a transmission line, then converted it into solar power and hydrogen.</p>
+<p>I removed land that cannot be used (buildings, roads, water, forest, slopes over 5&deg;, existing solar farms and a 500 m band around runways), kept what lies within 2 km of a transmission line of 100 kV or more, then converted it into solar power and hydrogen.</p>
 <div class="finds">
-<div><b>{n['grid_total']} km&sup2;</b><p>of the {n['land_total']} km&sup2; of usable land ({n['grid_share']}%) lies within 2 km of a transmission line. {n['grid_poor']} have almost none.</p></div>
+<div><b>{n['grid_total']} km&sup2;</b><p>of the {n['land_total']} km&sup2; of usable land ({n['grid_share']}%) lies within 2 km of a line of 100 kV or more. {n['grid_poor']} have almost none.</p></div>
 <div><b>{n['h2_km2_lo']}&ndash;{n['h2_km2_hi']} t</b><p>of hydrogen a day per km&sup2; of solar, depending on how sunny the airport is.</p></div>
 <div><b>{n['ratio_lo']}&ndash;{n['ratio_hi']}&times;</b><p>less CO&#8322; per kg than hydrogen made from the local grid ({n['sol_lo']}&ndash;{n['sol_hi']} kg against {n['grid_lo']}&ndash;{n['grid_hi']} kg).</p></div>
 </div>
 <img class="shot" style="margin-top:36px;box-shadow:none;border:1px solid #e3e7ee" src="{img['fig5']}" alt="Bar chart of usable land and hydrogen per airport, and dot chart of carbon per kg of hydrogen from grid versus solar">
-<p class="cap">Upper bounds: they ignore grid connection, ownership, zoning and cost. Solar output from NLR PVWatts; {n['dens']} MW per km&sup2; is the median of the {n['n_farms']} real farms; 55 kWh per kg of hydrogen is the DOE electrolyser figure; grid carbon from the EIA 2025 outlook used in my NSERC work (power plants only). Labels show hydrogen from grid-ready land. Palm Beach's runways could not be masked, so its land is overstated. Power lines: HIFLD via GeoPlatform ArcGIS Online (2023).</p>
+<p class="cap">Upper bounds: they ignore grid connection, ownership, zoning and cost. Solar output from NLR PVWatts; {n['dens']} MW per km&sup2; is the median of the {n['n_farms']} real farms; 55 kWh per kg of hydrogen is the DOE electrolyser figure; grid carbon from the EIA 2025 outlook used in my NSERC work (power plants only). Labels show hydrogen from grid-ready land. Palm Beach's runways could not be masked, so its land is overstated. Power lines: a HIFLD-format copy on GeoPlatform ArcGIS Online (uploaded 2023), lines of 100 kV or more only, validated up to mid-2021; lines with no recorded status are included.</p>
 </div></section>
 
 <section class="scene" style="background-image:url({img['s_bos']});background-position:40% center"><div class="wrap"><p class="big">Many busy airports sit between city and sea, with little open land to spare.</p><small>Boston Logan International Airport &middot; Sentinel-2, 2025</small></div></section>

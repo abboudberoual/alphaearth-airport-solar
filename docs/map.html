@@ -188,7 +188,7 @@ body.embed .wrap{height:100%}body.embed #map{min-height:100%;flex:1 1 100%}
     readHash();
     const [a, l, f] = await Promise.all(["data/map/airports.json", "data/map/transmission_lines.geojson", "data/map/solar_farms.geojson"].map(u => fetch(u).then(r => r.json())));
     airports = a; lines = l; farms = f;
-    $("#credits").innerHTML = "Power lines: HIFLD via GeoPlatform ArcGIS Online (2023). Solar farms: USPVDB (USGS, LBNL). Land and scores: this study (ESA WorldCover, USGS 3DEP, AlphaEarth). Upper bounds, not site assessments.";
+    $("#credits").innerHTML = "Power lines: HIFLD-format copy on GeoPlatform ArcGIS Online (uploaded 2023; 100 kV or more only; validated to mid-2021; lines with no recorded status included). Solar farms: USPVDB (USGS, LBNL). Land and scores: this study (ESA WorldCover, USGS 3DEP, AlphaEarth). Upper bounds, not site assessments.";
     renderList(); syncChips();
     document.querySelectorAll("#layers .chip").forEach(b => b.onclick = () => { S.layers[b.dataset.layer] = !S.layers[b.dataset.layer]; syncChips(); applyLayers(); writeHash(); });
     document.querySelectorAll("#kv .chip").forEach(b => b.onclick = () => { S.kv = +b.dataset.kv; syncChips(); applyLayers(); writeHash(); });

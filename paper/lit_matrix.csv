@@ -40,3 +40,7 @@ kattenborn2022spatially,leakage/validation,random vs spatially blocked hold-out 
 gorelick2017gee,foundation models,cloud geospatial computing platform (title and venue only),not recorded,not recorded,platform used for all embedding and EE work
 zanaga2022worldcover,rule-based siting,global 10 m land-cover map (dataset),Sentinel-1/2; year 2021,not recorded,"source of the ""open land"" rule (M2)"
 geoplatform2023lines,data (grid),HIFLD-schema transmission-line layer (user copy on GeoPlatform),"52,244 US lines >=100 kV; validation dates 2014-2021",dataset; no finding,M2 line-distance rule and FOLLOWUP D grid-ready land; lacks sub-100 kV and unknown-voltage lines
+nlr2026pvwatts,data (solar resource),PV performance model (PVWatts v8 API),TMY weather at each airport,tool; no finding,FOLLOWUP C yearly kWh per kW at each airport
+doe2026pemtargets,hydrogen,DOE technical targets table,PEM electrolyser system,"55 kWh/kg (2022 status), 51 kWh/kg (2026 target)",FOLLOWUP C electricity-to-hydrogen conversion and its sensitivity
+eia2025aeo,data (grid carbon),NEMS projections,US electricity market regions,dataset; no finding,FOLLOWUP C grid CO2 per kWh (2025 reference case)
+nrel2024pvlca,life-cycle assessment,LCA of US utility-scale PV,US-installed systems,10-36 g CO2e/kWh,FOLLOWUP C carbon per kg of solar hydrogen
