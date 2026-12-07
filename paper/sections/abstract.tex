@@ -1,4 +1,22 @@
-% M6. Draft last. One claim per sentence; every number via numbers.tex.
-[Abstract to be written in M6.] We test, under a pre-registered protocol, whether AlphaEarth satellite
-embeddings find land resembling land where US solar farms were later built, using few labels
-(\numNFarms{} farms, USPVDB snapshot \numSnapshotDate{}).
+% First full draft 2026-12-07 (midday run; EE blocked). No new numbers: every number is a macro from
+% paper_numbers.py. Wording follows FOLLOWUP2 D6 ("consistent with"; no leak "confirmed" or "measured").
+% Revisit at M6: title decision (D6), M5 sentence if M5 runs, word count for the venue.
+Can satellite foundation-model embeddings learn where solar farms will be built from few labels? Under a plan
+committed before any model was trained, we read AlphaEarth embeddings from two years before \numNFarms{} US solar
+farms opened (2019--2024) and scored linear models on held-out states. With 100 labels, AlphaEarth reached average
+precision \numApAeHundred{}, matching Sentinel-2 features with 1{,}000 labels (\numApSTwoThousand{}; difference
+\numHypDiff{}, 95\% interval \numHypCiLow{} to \numHypCiHigh{}). In a later pre-registered comparison with 1{,}000 labels each, AlphaEarth only
+matched simple siting rules (open land and distance to a transmission line; no slope, as Earth Engine was
+unavailable): difference \numMTwoPrimAll{}, 95\% interval \numMTwoPrimAllLo{} to \numMTwoPrimAllHi{}. The rules'
+strength was concentrated in farms that opened before their 2021 land-cover map, consistent with the map showing
+built farms; for farms that opened in 2022--2024, AlphaEarth was ahead by \numMTwoPrimLate{}
+(\numMTwoPrimLateLo{} to \numMTwoPrimLateHi{}) in average precision. In exploratory runs with embeddings from one year before opening, scores
+rose for both feature sets, more for Sentinel-2 (AlphaEarth with 100 labels then fell behind Sentinel-2 with
+1{,}000), which is consistent with construction already being visible; our dated test of clearing could not run,
+so how much of this remains two years before opening is unknown. At the share of US land under solar arrays (\numPiUsPct{}\%), only about one
+point in \numMFourOneInAeUs{} flagged at the threshold giving 95\% precision on balanced data would be solar (from
+\numMFourFpAe{} false positives, on land near existing farms), so the embeddings suit ranking land for review, not
+mapping future farms. As a screening-level estimate that ignores line capacity, zoning and ownership,
+\numAirGridTotal{}\,km\textsuperscript{2} of flat open land (excluding existing farms and runway bands) within
+5\,km of \numAirN{} busy US general-aviation airports lies within 2\,km of a mapped transmission line of 100\,kV or
+more.
