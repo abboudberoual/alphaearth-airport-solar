@@ -34,7 +34,6 @@ makes the rules weaker and flips the verdict to \emph{beats} (\numMTwoPrimTwoThi
 \numMTwoPrimTwoThirtyAllLo{} to \numMTwoPrimTwoThirtyAllHi{}; with 100 labels, matches: \numMTwoHundTwoThirtyAll{},
 \numMTwoHundTwoThirtyAllLo{} to \numMTwoHundTwoThirtyAllHi{}); this fits that concern, though the 230\,kV distance is
 also simply a coarser feature.
-Without slope, these rules are weaker than a full GIS rule set; the comparison is with flat-agnostic rules.
 
 \begin{figure}[t]
 \centering
@@ -45,8 +44,13 @@ of that mean across folds (the paired differences in the text have narrower inte
 different numbers of positives against the same negatives, so levels are compared within a group, not across.}
 \label{fig:rules}
 \end{figure}
-\subsection{Time leak (M3)}
-[Pending M3.]
+\subsection{Time leak (M3)}\label{sec:m3}
+A second possible leak is that the embeddings already show land being cleared for a farm. Our pre-registered test
+of it (dating when each farm's land was cleared from Landsat time series, then comparing average precision for farms
+cleared by the embedding year with farms cleared later) needs Earth Engine, which was unavailable to us from 30
+November, so it did not run; it moves to a later version with no substitute test. How
+much of the skill above comes from land already cleared two years before opening is therefore unknown
+(exploratory evidence: Section~\ref{sec:discussion}).
 \subsection{Realistic prevalence (M4)}
 Our test sets are about half solar; real land is not. Using pooled out-of-fold scores from the held-out state
 groups, we recomputed precision for a lower share of solar land $\pi$ as
