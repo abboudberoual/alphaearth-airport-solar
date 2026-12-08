@@ -10,12 +10,12 @@ Target: IGARSS 4-page full paper. Check in the Paper Kit whether references coun
 page for references only is allowed, the body cut halves). Until then assume references count.
 
 ## Cuts, in order (largest saving, least loss first)
-1. **References 45 -> about 20-22** (saves about one page). Keep one or two per area: rule siting (2), solar
+1. **[APPLIED 8 Dec: 24 cited; body ends on p4, refs on p5]** **References 45 -> about 20-22** (saves about one page). Keep one or two per area: rule siting (2), solar
    mapping (Kruitwagen + 1), foundation models (AlphaEarth + 2-3 others), leakage/spatial CV (Roberts + 1-2),
    PU learning (Elkan), data sources (USPVDB, WorldCover, line layer, Sentinel-2/AlphaEarth dataset, PVWatts,
    DOE, EIA, NREL LCA), hydrogen at airports (2). Everything dropped stays in `refs.bib` and `lit_matrix.csv`
    for the journal version.
-2. **Related work 907 -> about 350 words.** One sentence per area; drop the per-paper narration.
+2. **[APPLIED 8 Dec: about 360 words by detex; full version in drafts/related_full_journal.tex]** **Related work 907 -> about 350 words.** One sentence per area; drop the per-paper narration.
 3. **Airports section 499 -> about 120 words**: one paragraph (usable 187 / grid-ready 125 km2 for 20
    airports, t H2/day range, upper-bound caveat, line-status dependence) plus a pointer to the results page
    and FOLLOWUP.md. Move the method details (runway band, PVWatts settings, CO2 comparison) to an appendix /

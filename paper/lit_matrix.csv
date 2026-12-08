@@ -13,7 +13,7 @@ algarni2017solar,GIS rule-based siting,GIS + AHP weighted suitability index,Saud
 meyer2021predicting,spatial/temporal CV,dissimilarity index and area of applicability,not recorded,error inside AOA matches CV error,caveat on transfer to new airports
 anurag2017general,airports and energy,reviews FAA concerns; measures panel reflectivity; design procedure,one airport case study (CMX),not recorded,airport PV constraints (glare/radar/airspace)
 drusch2012sentinel,data,title only (mission description),Sentinel-2,title only,source of Sentinel-2 comparison features
-rehman2026global,foundation models / siting,RF+MLP on 64-d AlphaEarth embeddings two years before install,38591 global PV sites; 13 countries,median ROC-AUC 0.90; beats MCDA,closest prior work; temporal-leak testing in their appendix unverified
+rehman2026global,foundation models / siting,RF+MLP on 64-d AlphaEarth embeddings two years before install,38591 global PV sites; 13 countries,median ROC-AUC 0.90; beats MCDA,closest prior work; appendix read 2 Dec: temporal holdout, no test of clearing inside the 2-year window
 schenke2024lh2,hydrogen aviation,linear-optimisation techno-economics,low-traffic airports,on-site LH2 production cheapest at small demand; trucks above ~1000 t/a,motivates on-site H2 from airport solar
 hoelzen2022h2,hydrogen aviation,cost model of LH2 refuelling (trucks vs pipeline/hydrant),two 2050 airport scenarios,not recorded,airport H2 context
 michaud2024attainable,GIS rule-based siting,composite index: economic; infrastructure/high energy users; workforce,US,replicable US utility-solar suitability index (no quantitative result),US rule-based siting comparison
