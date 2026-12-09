@@ -242,8 +242,8 @@ Known weakness stated now: (a) and (b) cannot separate clearing from other chang
 AlphaEarth from the one-year shift, so the evidence speaks to the task set-up, not to AlphaEarth specifically.
 Text copied unchanged from `paper/drafts/m3_fallback_D6_DRAFT.md` (drafted 5 Dec 01:40 UTC) except the two times.
 
-**D7 (9 Dec 2026, about 17:50 UTC, M5; written BEFORE any M5 analysis).** M5 is cut to a no-Earth-Engine
-sensitivity on the existing 20 airports. Earth Engine is still unusable (checked 9 Dec at about 17:40 UTC: notebook
+**D7 (9 Dec 2026, committed 17:38 UTC (3a1a977), M5; written BEFORE any M5 analysis).** M5 is cut to a no-Earth-Engine
+sensitivity on the existing 20 airports. Earth Engine is still unusable (checked 9 Dec at about 17:38 UTC: notebook
 "Untitled" reopened in the built-in browser, "Review Terms of Service" dialog and the stored `earthengine
 authenticate` error, left unanswered; 16th day). The stratified sample needs WorldCover, slope and runway masks per
 airport through Earth Engine, M5's target is 14 Dec and M6 is 18 Dec. So:
