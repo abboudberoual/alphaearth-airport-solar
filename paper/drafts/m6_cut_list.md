@@ -16,7 +16,7 @@ page for references only is allowed, the body cut halves). Until then assume ref
    DOE, EIA, NREL LCA), hydrogen at airports (2). Everything dropped stays in `refs.bib` and `lit_matrix.csv`
    for the journal version.
 2. **[APPLIED 8 Dec: about 360 words by detex; full version in drafts/related_full_journal.tex]** **Related work 907 -> about 350 words.** One sentence per area; drop the per-paper narration.
-3. **Airports section 499 -> about 120 words**: one paragraph (usable 187 / grid-ready 125 km2 for 20
+3. **[APPLIED 9 Dec: about 240 words by detex after red-team fixes; full version in drafts/airports_full_journal.tex; references start on p4, 22 cited]** **Airports section 499 -> about 120 words**: one paragraph (usable 187 / grid-ready 125 km2 for 20
    airports, t H2/day range, upper-bound caveat, line-status dependence) plus a pointer to the results page
    and FOLLOWUP.md. Move the method details (runway band, PVWatts settings, CO2 comparison) to an appendix /
    supplement if the venue allows one, else to the repository.
