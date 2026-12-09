@@ -241,3 +241,31 @@ Known weakness stated now: (a) and (b) cannot separate clearing from other chang
 (e.g. seasonal or crop rotation differences between years at farm points), and Sentinel-2 gains more than
 AlphaEarth from the one-year shift, so the evidence speaks to the task set-up, not to AlphaEarth specifically.
 Text copied unchanged from `paper/drafts/m3_fallback_D6_DRAFT.md` (drafted 5 Dec 01:40 UTC) except the two times.
+
+**D7 (9 Dec 2026, about 17:50 UTC, M5; written BEFORE any M5 analysis).** M5 is cut to a no-Earth-Engine
+sensitivity on the existing 20 airports. Earth Engine is still unusable (checked 9 Dec at about 17:40 UTC: notebook
+"Untitled" reopened in the built-in browser, "Review Terms of Service" dialog and the stored `earthengine
+authenticate` error, left unanswered; 16th day). The stratified sample needs WorldCover, slope and runway masks per
+airport through Earth Engine, M5's target is 14 Dec and M6 is 18 Dec. So:
+
+- **Not run for this paper (moved to the journal version):** the stratified 40-airport sample (and the optional
+  second draw), its supply figures, the per-stratum reporting, the NREL county comparison (the download is not
+  reachable from the workspace) and the negative-result check "stratified median below half the 20-airport median".
+  The paper keeps saying the 20 airports are busy and mostly urban and not a sample of small airports.
+- **Run now, on the 20 airports only**, from files that existed before this deviation
+  (`results/followup/airport_supply.csv`, `grid_areas.csv`, `supply_constants.json`, all from 26 Nov), with the
+  sensitivity exactly as pre-registered in M5, each assumption varied alone, others at base:
+  packing density USPVDB 25th / 75th percentile (base median; the quartiles already in `supply_constants.json`,
+  n = 3,472), electrolyser 51 kWh/kg (base 55), grid cutoff 1 / 5 km (base 2).
+  Quantity: grid-ready t H2/day per airport = grid-ready km2 x MW/km2 x PVWatts kWh/kW/yr / kWh per kg / 365,
+  the same formula as `airport_supply.csv` (`h2_t_per_day_per_km2`), so the base must reproduce
+  `\numAirGridHTwoMedian` exactly (check; a mismatch stops the analysis).
+  Reported: median across the 20 airports for each variant, and its change from the base median (t/day and %);
+  also the median of the per-airport change. Per-stratum reporting is impossible (one non-random group).
+- Code: `src/aes/sensitivity.py`; output `results/paper/m5_sensitivity.json` and `.csv`. No pass mark (M5 has none
+  for the sensitivity).
+- **Known before running:** density and kWh/kg enter the formula as multipliers, so their effect on the median is
+  fixed by the constants alone (x q25/median, x q75/median, x 55/51); only the grid cutoff depends on the airports.
+  The paper must present density and electrolyser rows as arithmetic consequences, not findings.
+- If Earth Engine returns before M6 (18 Dec), M3 still has priority (D6); M5's sample runs only after M3, and this
+  deviation is then marked superseded, not deleted.
