@@ -66,6 +66,7 @@ def collect():
     n.update(m2())
     n.update(leak_context())
     n.update(airports())
+    n.update(m5())
     return n
 
 
@@ -202,6 +203,29 @@ def airports():
         "AirTargetGainPct": _f(100 * (c["kwh_per_kg"] / c["kwh_per_kg_2026"] - 1), 0),
         "AirLcaLo": _f(c["solar_lca_g_per_kwh"][0], 0), "AirLcaHi": _f(c["solar_lca_g_per_kwh"][1], 0),
         "AirNoRunwayMaskN": _int((sg.runways_masked == 0).sum()),
+    }
+
+
+def m5():
+    """M5 sensitivity on the 20 airports (FOLLOWUP2 D7), from results/paper/m5_sensitivity.csv: change of the median
+    grid-ready t H2/day per airport when one assumption is varied, others at base."""
+    t = pd.read_csv(os.path.join(RES, "paper", "m5_sensitivity.csv")).set_index("variant")
+    pct = lambda v: _f(abs(t.loc[v, "change_of_median_pct"]), 0)
+    med = lambda v: _f(t.loc[v, "median_t_per_day"], 0)
+    assert med("base") == airports()["AirGridHTwoMedian"]      # D7 check: base reproduces the paper's median
+    c = t.change_of_median_pct                                   # signs are typed in the tex: check them
+    assert c["grid_1km"] < 0 < c["grid_5km"] and c["density_q25"] < 0 < c["density_q75"] and c["kwh_per_kg_51"] > 0
+    sg = pd.read_csv(os.path.join(RES, "followup", "airport_supply.csv")).merge(
+        pd.read_csv(os.path.join(RES, "followup", "grid_areas.csv")), on="faa_id", validate="one_to_one")
+    cap = int(((sg.available_km2 - sg.grid5_km2).abs() < 1e-6).sum())   # all available land already within 5 km
+    return {
+        "MFiveBaseMedian": med("base"),
+        "MFiveGridOneMedian": med("grid_1km"), "MFiveGridFiveMedian": med("grid_5km"),
+        "MFiveGridOnePct": pct("grid_1km"), "MFiveGridFivePct": pct("grid_5km"),
+        "MFiveDensLoPct": pct("density_q25"), "MFiveDensHiPct": pct("density_q75"),
+        "MFiveKwhPct": pct("kwh_per_kg_51"), "MFiveCapN": _int(cap),
+        "MFiveDensLo": _f(json.load(open(os.path.join(RES, "followup", "supply_constants.json")))["packing_density"]["q25"], 0),
+        "MFiveDensHi": _f(json.load(open(os.path.join(RES, "followup", "supply_constants.json")))["packing_density"]["q75"], 0),
     }
 
 

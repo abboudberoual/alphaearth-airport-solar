@@ -1,7 +1,7 @@
 \section{Airport Land and Hydrogen Potential}
 % Short version (M6 cut 3, 9 Dec 2026). The full section (method details, model-scored share, carbon comparison)
 % is kept in drafts/airports_full_journal.tex for the journal version; rules and deviations: FOLLOWUP.md C/D.
-% M5 (more airports, sensitivity) needs Earth Engine and is not in this draft.
+% M5 reduced by FOLLOWUP2 D7: sensitivity on these 20 airports only (src/aes/sensitivity.py); stratified sample not run.
 Using rules set before running (published with the code), we measured flat open land near \numAirN{} US airports
 busy with general-aviation traffic: WorldCover open land~\cite{zanaga2022worldcover} within 5\,km with slope of
 5\textdegree{} or less, minus existing farms and a 500\,m band around runways. Each airport has
@@ -17,4 +17,10 @@ embedding model is not used in these bounds; the pre-registered share of land it
 comparison are reported in the repository. These are screening-level upper bounds: they ignore space between arrays,
 line capacity, ownership, zoning, cost and airport safety review, and
 overstate Palm Beach, whose runways could not be masked; the airports are busy and mostly urban, not a sample of small
-airports, and the planned stratified sample and sensitivity analysis need Earth Engine and have not run.
+airports, and the planned stratified sample needs Earth Engine and has not run. Varying one assumption at a time over these airports, the grid distance moves the median most of the values
+tested (\numMFiveGridOneMedian{} t a day at 1\,km and \numMFiveGridFiveMedian{} at 5\,km, against
+\numMFiveBaseMedian{} at 2\,km; at 5\,km all available land is already counted at \numMFiveCapN{} of the
+\numAirN{} airports). The density and electrolyser changes follow from the constants alone, not from the airports:
+the USPVDB quartile densities (\numMFiveDensLo{} and \numMFiveDensHi{}\,MW\,DC per km\textsuperscript{2}) scale
+every airport, and so the median, by $-$\numMFiveDensLoPct{}\% and +\numMFiveDensHiPct{}\%, and the DOE target of
+\numAirKwhPerKgTarget{}\,kWh per kg by +\numMFiveKwhPct{}\%.

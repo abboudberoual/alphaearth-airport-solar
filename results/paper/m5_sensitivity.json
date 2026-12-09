@@ -1,0 +1,77 @@
+{
+ "deviation": "FOLLOWUP2 D7",
+ "n_airports": 20,
+ "inputs": [
+  "results/followup/airport_supply.csv",
+  "results/followup/grid_areas.csv",
+  "results/followup/supply_constants.json"
+ ],
+ "base": {
+  "grid": "grid2_km2",
+  "density": 67.64207869091325,
+  "kwh_per_kg": 55.0
+ },
+ "n_airports_zero_base": 0,
+ "variants": [
+  {
+   "variant": "base",
+   "changed": "{}",
+   "median_t_per_day": 36.203493177797114,
+   "change_of_median_t": 0.0,
+   "change_of_median_pct": 0.0,
+   "median_of_airport_change_pct": 0.0,
+   "n_airports_zero": 0,
+   "total_t_per_day": 758.5835389231498
+  },
+  {
+   "variant": "density_q25",
+   "changed": "{\"density\": 55.56425418162145}",
+   "median_t_per_day": 29.73918212043282,
+   "change_of_median_t": -6.464311057364295,
+   "change_of_median_pct": -17.855489871150688,
+   "median_of_airport_change_pct": -17.8554898711507,
+   "n_airports_zero": 0,
+   "total_t_per_day": 623.1347319665103
+  },
+  {
+   "variant": "density_q75",
+   "changed": "{\"density\": 85.69410006065073}",
+   "median_t_per_day": 45.86532269505784,
+   "change_of_median_t": 9.661829517260728,
+   "change_of_median_pct": 26.687561528416648,
+   "median_of_airport_change_pct": 26.687561528416637,
+   "n_airports_zero": 0,
+   "total_t_per_day": 961.0309876177059
+  },
+  {
+   "variant": "kwh_per_kg_51",
+   "changed": "{\"kwh_per_kg\": 51.0}",
+   "median_t_per_day": 39.04298283880081,
+   "change_of_median_t": 2.8394896610036966,
+   "change_of_median_pct": 7.843137254901955,
+   "median_of_airport_change_pct": 7.843137254901968,
+   "n_airports_zero": 0,
+   "total_t_per_day": 818.080287073985
+  },
+  {
+   "variant": "grid_1km",
+   "changed": "{\"grid\": \"grid1_km2\"}",
+   "median_t_per_day": 24.273856330925263,
+   "change_of_median_t": -11.929636846871851,
+   "change_of_median_pct": -32.95161819961633,
+   "median_of_airport_change_pct": -31.9637450310275,
+   "n_airports_zero": 1,
+   "total_t_per_day": 489.86501236806424
+  },
+  {
+   "variant": "grid_5km",
+   "changed": "{\"grid\": \"grid5_km2\"}",
+   "median_t_per_day": 49.307434731894546,
+   "change_of_median_t": 13.103941554097432,
+   "change_of_median_pct": 36.19524085629897,
+   "median_of_airport_change_pct": 34.07867268693118,
+   "n_airports_zero": 0,
+   "total_t_per_day": 1071.5406170903261
+  }
+ ]
+}
